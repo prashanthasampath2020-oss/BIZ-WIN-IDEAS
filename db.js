@@ -576,3 +576,4 @@ const BizDB = (() => {
     createSamplePdfBlob
   };
 })();
+window.BizDB = BizDB;

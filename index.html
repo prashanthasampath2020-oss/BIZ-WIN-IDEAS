@@ -27,11 +27,12 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#profile">Profile</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#financial-literacy">Toolkits</a></li>
+          <li><a href="#district-map">SL Map</a></li>
           <li><a href="#promo-video">Promo</a></li>
-          <li><a href="#media">Media &amp; PDFs</a></li>
+          <li><a href="#media">Media</a></li>
           <li><a href="#dashboards">Dashboards</a></li>
-          <li><a href="#sl-partners">SL Links</a></li>
-          <li><a href="#contact">Consult</a></li>
+          <li><a href="#sl-partners">Links</a></li>
         </ul>
       </nav>
 
@@ -401,6 +402,116 @@
         </div>
 
         <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== Financial Literacy & Management Trainings (7 Modules) + Simple Toolkits ======================== -->
+    <section class="section" id="financial-literacy">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Practical MSME Training Curriculum</span>
+            <h2 class="section-title">7 Financial Literacy &amp; Management Trainings</h2>
+            <p class="section-subtitle">
+              Field-tested modules designed for Sri Lankan micro-entrepreneurs, women-led businesses, and farmer producer groups. Download a ready PDF toolkit for each module or try the live interactive calculators below.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn--primary btn--sm">Request Training Workshop</a>
+        </div>
+
+        <div class="ft-grid" id="finTrainingGrid"></div>
+
+        <!-- Live Interactive Simple Toolkits -->
+        <div class="toolkits-box" id="simpleToolkitsBox">
+          <div class="section-header section-header--split" style="margin-bottom:1.25rem;">
+            <div>
+              <span class="eyebrow">Hands-On Digital Tools · LKR</span>
+              <h3 style="font-family:var(--font-display); font-size:1.85rem; font-weight:400; color:var(--emerald-950); margin:0.55rem 0 0.25rem;">Simple Interactive Business Toolkits</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-500);">Easy everyday calculators in Sri Lankan Rupees (Rs.) — works 100% offline with auto-saving cashbook records.</p>
+            </div>
+          </div>
+
+          <div class="profile-tabs" style="margin-bottom:1.25rem;">
+            <button class="profile-tab-btn active" data-tk-tab="cashbook" type="button">1. Daily Cashbook</button>
+            <button class="profile-tab-btn" data-tk-tab="costing" type="button">2. Costing &amp; Pricing</button>
+            <button class="profile-tab-btn" data-tk-tab="breakeven" type="button">3. Break-Even Point</button>
+            <button class="profile-tab-btn" data-tk-tab="loan" type="button">4. Loan &amp; Savings Planner</button>
+          </div>
+
+          <div id="toolkitPanelBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Interactive Sri Lanka District Map & Integrated Projects ======================== -->
+    <section class="section section--cream" id="district-map">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">National Field Footprint · 25 Districts</span>
+            <h2 class="section-title">Sri Lanka District Map &amp; Integrated Projects</h2>
+            <p class="section-subtitle">
+              Explore live MSME consultancies, value chain initiatives, and INGO partnership projects across Sri Lanka. Click any glowing district pin to inspect deliverables or add a new project to the map.
+            </p>
+          </div>
+          <button class="btn btn--amber btn--sm" id="btnTopAddProject" type="button">+ Add Project to Map</button>
+        </div>
+
+        <div class="filter-tabs" style="margin-bottom:1.6rem;">
+          <button class="filter-tab active" data-map-partner="all" type="button">All Partners</button>
+          <button class="filter-tab" data-map-partner="Save the Children" type="button">Save the Children</button>
+          <button class="filter-tab" data-map-partner="Chrysalis" type="button">Chrysalis &amp; DevPro</button>
+          <button class="filter-tab" data-map-partner="World Vision" type="button">World Vision</button>
+          <button class="filter-tab" data-map-partner="ACTED" type="button">ACTED EU</button>
+          <button class="filter-tab" data-map-partner="Berendina" type="button">Berendina</button>
+          <button class="filter-tab" data-map-partner="Custom" type="button">My Added</button>
+        </div>
+
+        <div class="sl-map-layout">
+          <div class="sl-map-stage">
+            <svg class="sl-map-svg" viewBox="0 0 380 580" role="img" aria-label="Interactive Sri Lanka District Map showing integrated projects">
+              <defs>
+                <linearGradient id="slLandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22866f" />
+                  <stop offset="55%" stop-color="#176150" />
+                  <stop offset="100%" stop-color="#0d3b31" />
+                </linearGradient>
+                <filter id="slGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45" />
+                </filter>
+              </defs>
+
+              <!-- Subtle ocean rings -->
+              <circle cx="190" cy="295" r="225" fill="none" stroke="rgba(255,255,255,0.05)" stroke-dasharray="6 8" />
+              <circle cx="190" cy="295" r="170" fill="none" stroke="rgba(231,164,78,0.07)" stroke-dasharray="4 6" />
+
+              <!-- Compass badge -->
+              <g transform="translate(328,58)">
+                <circle r="22" fill="rgba(9,38,32,0.7)" stroke="rgba(231,164,78,0.45)" stroke-width="1.2" />
+                <text y="-6" text-anchor="middle" fill="#F2C17A" font-size="10" font-weight="800" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">N</text>
+                <polygon points="0,-3 4,8 0,5 -4,8" fill="#E7A44E" />
+              </g>
+
+              <!-- Ocean labels -->
+              <text x="28" y="310" fill="rgba(255,255,255,0.22)" font-size="10" font-weight="700" letter-spacing="2" transform="rotate(-90 28 310)" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">INDIAN OCEAN</text>
+              <text x="286" y="135" fill="rgba(255,255,255,0.22)" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">BAY OF</text>
+              <text x="286" y="148" fill="rgba(255,255,255,0.22)" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">BENGAL</text>
+
+              <!-- Stylized Sri Lanka Island Coastline (Jaffna Peninsula + main teardrop contour) -->
+              <path filter="url(#slGlow)" fill="url(#slLandGrad)" stroke="rgba(231,164,78,0.72)" stroke-width="2"
+                d="M110,36 L126,38 L138,52 L124,62 L144,72 L162,92 L182,110 L205,134 L228,150 L248,166 L260,192 L274,218 L288,244 L298,274 L310,308 L314,344 L308,378 L298,412 L286,442 L270,470 L248,494 L222,516 L194,530 L166,532 L142,522 L122,506 L108,482 L102,452 L96,422 L90,390 L88,358 L84,322 L80,286 L82,250 L88,216 L90,180 L84,152 L92,126 L106,112 L104,90 L98,74 L94,58 L98,44 Z" />
+
+              <!-- Subtle central highlands contour -->
+              <ellipse cx="192" cy="378" rx="44" ry="52" fill="rgba(231,164,78,0.08)" stroke="rgba(231,164,78,0.22)" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- Dynamic Project Pins & District Nodes -->
+              <g id="slMapPins"></g>
+            </svg>
+            <div class="sl-map-stats" id="slMapStats"></div>
+          </div>
+
+          <div class="sl-detail-panel" id="slDistrictDetail"></div>
+        </div>
       </div>
     </section>
 
@@ -858,9 +969,9 @@
           <h5>Resources &amp; Tools</h5>
           <ul>
             <li><a href="#profile">Consultant Profile</a></li>
+            <li><a href="#financial-literacy">7 Training Modules &amp; Toolkits</a></li>
+            <li><a href="#district-map">Sri Lanka District Map</a></li>
             <li><a href="#promo-video">Promo Video &amp; Posters</a></li>
-            <li><a href="#media">Media &amp; PDF Library</a></li>
-            <li><a href="#dashboards">Live M&amp;E Dashboards</a></li>
             <li><a href="#sl-partners">Sri Lanka BDO Links</a></li>
           </ul>
         </div>
@@ -1081,6 +1192,62 @@
     </div>
   </div>
 
+  <!-- Add Project to Sri Lanka District Map Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Add Integrated Project to Sri Lanka Map</h3>
+        <button class="modal-close" data-close-modal="projectModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="projectForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="projDistrict">Sri Lanka District *</label>
+              <select class="select" id="projDistrict" required></select>
+            </div>
+            <div class="form-group">
+              <label for="projPartner">Organization / Partner *</label>
+              <input class="input" id="projPartner" required placeholder="e.g. World Vision / IDB / NEDA" />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="projTitle">Project Title *</label>
+              <input class="input" id="projTitle" required placeholder="e.g. Women-Led Mushroom Value Chain Upgrade" />
+            </div>
+            <div class="form-group">
+              <label for="projYear">Year / Period</label>
+              <input class="input" id="projYear" placeholder="e.g. 2026" value="2026" />
+            </div>
+            <div class="form-group">
+              <label for="projStatus">Status</label>
+              <select class="select" id="projStatus">
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Planned">Planned</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="projSector">Sector / Focus</label>
+              <input class="input" id="projSector" placeholder="e.g. Financial Literacy / SIYB" />
+            </div>
+            <div class="form-group">
+              <label for="projBeneficiaries">Beneficiaries / Reach</label>
+              <input class="input" id="projBeneficiaries" placeholder="e.g. 45 Women Entrepreneurs" />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="projDesc">Short Description / Key Deliverables *</label>
+              <textarea class="textarea" id="projDesc" rows="3" required placeholder="Key trainings, market linkages, standards, or outcomes…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn--outline" data-close-modal="projectModal" type="button">Cancel</button>
+          <button class="btn btn--amber" type="submit">Pin Project on Map</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Saved Consultation Inquiries Modal -->
   <div class="modal-backdrop" id="inquiriesModal" role="dialog" aria-modal="true">
     <div class="modal modal--wide">
@@ -1109,6 +1276,7 @@
   <script src="charts.js"></script>
   <script src="three-scene.js"></script>
   <script src="promo-video.js"></script>
+  <script src="toolkits-map.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1758,6 +1758,12 @@
       BizPromoVideo.init();
     }
 
+    // Launch Financial Literacy Trainings (7 Modules), Simple Toolkits & Sri Lanka District Map
+    if (window.BizToolkitsAndMap) {
+      BizToolkitsAndMap.init();
+    }
+    $('btnTopAddProject')?.addEventListener('click', () => openModal('projectModal'));
+
     // Click any branded poster to preview large in viewer modal
     document.querySelectorAll('[data-preview-branded]').forEach(img => {
       img.addEventListener('click', () => {

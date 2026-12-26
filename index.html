@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BizBridge — Business Consultation &amp; Support Services</title>
-  <meta name="description" content="Business consultation support hub for idea generation, business starting, and business improvements — featuring market linkages, training, mentoring, M&E, photo/video/PDF uploads, and interactive dashboards." />
+  <title>BIZ WIN IDEAS — Business Consultation &amp; Support Services</title>
+  <link rel="icon" type="image/jpeg" href="assets/bizwin-logo.jpg" />
+  <meta name="description" content="BIZ WIN IDEAS — Business consultation, Training & Development, BIZ counselling, Market Linkages, Monitoring & Evaluation, new business model development, and interactive media & dashboards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,21 +15,18 @@
   <!-- ======================== Navigation ======================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" aria-label="BizBridge Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"></path>
-            <path d="M17 7h4v4"></path>
-          </svg>
-        </span>
+      <a href="#home" class="brand" aria-label="BIZ WIN IDEAS Home">
+        <img src="assets/bizwin-logo.jpg" alt="BIZ WIN IDEAS Logo" class="brand-logo-img" />
         <span>
-          BizBridge
-          <span class="brand-sub">Consultation &amp; Support</span>
+          BIZ WIN IDEAS
+          <span class="brand-sub">Training · Counselling · Linkages</span>
         </span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
+          <li><a href="#promo-video">Promo Video</a></li>
+          <li><a href="#ecosystem">3D Hub</a></li>
           <li><a href="#journey">Growth Journey</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#media">Media &amp; PDFs</a></li>
@@ -54,11 +52,12 @@
   </header>
 
   <main>
-    <!-- ======================== Hero Section ======================== -->
+    <!-- ======================== Hero Section (with Three.js 3D Constellation) ======================== -->
     <section class="hero" id="home">
+      <canvas id="heroThreeCanvas" class="hero-three-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow eyebrow--light">End-to-End Business Support Hub</span>
+          <span class="eyebrow eyebrow--light">BIZ WIN IDEAS · Official Business Support Hub</span>
           <h1 class="hero-title">
             Turn <span>Business Ideas</span> Into Thriving Enterprises
           </h1>
@@ -66,7 +65,7 @@
             A complete consultation platform guiding entrepreneurs from spark to scale — combining market linkages, business intelligence, training, mentoring, follow-up counselling, M&amp;E dashboards, and uploadable media &amp; PDF toolkits.
           </p>
           <div class="hero-ctas">
-            <a href="#journey" class="btn btn--amber">Explore Growth Journey</a>
+            <a href="#ecosystem" class="btn btn--amber">Explore 3D Ecosystem</a>
             <a href="#media" class="btn btn--outline-light">Open Media &amp; PDF Hub</a>
           </div>
           <div class="hero-stats">
@@ -106,6 +105,128 @@
               <span>Active Market Linkage Value</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Sri Lankan MSME Promo Video & Branded Posters ======================== -->
+    <section class="section" id="promo-video">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Official Promotion Film · HD 16:9</span>
+            <h2 class="section-title">Sri Lankan MSME Showcase &amp; Promo Video</h2>
+            <p class="section-subtitle">
+              Watch our animated HD promotional video featuring real Sri Lankan MSME concepts, uplifting music, and the official <strong>BIZ WIN IDEAS</strong> logo — or download it as a <code>.webm</code> video file for Facebook &amp; WhatsApp.
+            </p>
+          </div>
+          <button class="btn btn--amber btn--sm" id="btnPromoDownload" type="button">⬇ Download Video (.webm)</button>
+        </div>
+
+        <div class="promo-stage" id="promoStage">
+          <canvas id="promoCanvas" class="promo-canvas" width="1280" height="720" aria-label="BIZ WIN IDEAS Sri Lankan MSME Promotional Video"></canvas>
+        </div>
+
+        <div class="promo-toolbar">
+          <div class="promo-controls-left">
+            <button class="btn btn--primary btn--sm" id="btnPromoPlay" type="button">▶ Play Promo</button>
+            <button class="btn btn--outline btn--sm" id="btnPromoRestart" type="button">↺ Restart</button>
+            <span class="promo-time" id="promoTimeText">0:04 / 0:35</span>
+          </div>
+          <div class="promo-controls-right">
+            <button class="btn btn--outline btn--sm" id="btnPromoSound" type="button">🔊 Music: On</button>
+            <button class="btn btn--outline btn--sm" id="btnPromoFullscreen" type="button">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="promo-scene-dots" id="promoSceneDots"></div>
+
+        <div style="margin-top:3rem;">
+          <h3 style="font-family:var(--font-display); font-size:1.75rem; font-weight:400; color:var(--emerald-950); margin:0 0 0.35rem;">
+            Branded Promotional Posters (Ready to Share)
+          </h3>
+          <p style="margin:0; font-size:0.92rem; color:var(--ink-500);">
+            All 7 HD (1280×720) promotional pictures are stamped with your official <strong>BIZ WIN IDEAS</strong> shield logo, phone, and email — click any image to preview or download.
+          </p>
+          <div class="branded-grid">
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_01_Mushroom_Cultivation.jpg" alt="BIZ WIN IDEAS Mushroom Cultivation" data-preview-branded="Oyster Mushroom Cultivation" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>01. Mushroom Cultivation</strong><small>Agri-Business · Low Capital</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_01_Mushroom_Cultivation.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_02_Home_Bakery.jpg" alt="BIZ WIN IDEAS Home Bakery" data-preview-branded="Home Bakery & Local Snacks" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>02. Home Bakery &amp; Snacks</strong><small>Home Enterprise · Daily Demand</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_02_Home_Bakery.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_03_Pure_Bee_Honey.jpg" alt="BIZ WIN IDEAS Pure Bee Honey" data-preview-branded="Pure Bee Honey & Branding" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>03. Pure Bee Honey</strong><small>Rural Natural Goods · High Margin</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_03_Pure_Bee_Honey.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_04_Market_Linkages.jpg" alt="BIZ WIN IDEAS Market Linkages" data-preview-branded="Market Linkages & Retail" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>04. Market Linkages</strong><small>Wholesale &amp; Retail Onboarding</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_04_Market_Linkages.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_05_Training_Development.jpg" alt="BIZ WIN IDEAS Training & Development" data-preview-branded="Training & Development" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>05. Training &amp; Development</strong><small>Practical Skills Workshops</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_05_Training_Development.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_06_Mentoring_Counselling.jpg" alt="BIZ WIN IDEAS Mentoring & Counselling" data-preview-branded="Follow-up & BIZ Mentoring" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>06. Follow-up &amp; Mentoring</strong><small>1-on-1 Advisory &amp; Coaching</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_06_Mentoring_Counselling.jpg" download>Download</a>
+              </div>
+            </div>
+            <div class="branded-card">
+              <img src="assets/branded/BIZ_WIN_IDEAS_07_Business_Idea_Strategy.jpg" alt="BIZ WIN IDEAS Strategy" data-preview-branded="Idea to Thriving Enterprise" loading="lazy" />
+              <div class="branded-card-foot">
+                <div><strong>07. Idea to Enterprise</strong><small>New Business Model Development</small></div>
+                <a class="btn btn--outline btn--sm" href="assets/branded/BIZ_WIN_IDEAS_07_Business_Idea_Strategy.jpg" download>Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Interactive 3D Business Ecosystem (Three.js) ======================== -->
+    <section class="eco-section" id="ecosystem">
+      <div class="container">
+        <div class="eco-header">
+          <div>
+            <span class="eyebrow eyebrow--light">Interactive 3D Experience · Powered by Three.js</span>
+            <h2 class="section-title">Explore the BIZ WIN IDEAS Ecosystem</h2>
+            <p class="section-subtitle">
+              Drag to rotate 360° in real-time 3D. Click any orbiting service or growth stage pillar right inside the scene to jump straight to details.
+            </p>
+          </div>
+          <div class="eco-controls">
+            <button class="eco-preset-btn active" data-eco-preset="overview" type="button">Overview</button>
+            <button class="eco-preset-btn" data-eco-preset="idea" type="button">Idea Spark</button>
+            <button class="eco-preset-btn" data-eco-preset="launch" type="button">Market Launch</button>
+            <button class="eco-preset-btn" data-eco-preset="scale" type="button">Scale &amp; M&amp;E</button>
+            <button class="eco-preset-btn active" id="btnEcoAutoRotate" type="button">Auto-Orbit: On</button>
+          </div>
+        </div>
+
+        <div class="eco-stage" id="ecosystemThreeStage">
+          <canvas id="ecosystemCanvas" class="eco-canvas"></canvas>
+          <div id="ecosystemLabels" class="eco-labels"></div>
+          <div class="eco-hint">Drag to rotate 360° · Click any floating label to open</div>
         </div>
       </div>
     </section>
@@ -494,11 +615,24 @@
             </div>
             <div class="contact-info-item">
               <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Phone &amp; WhatsApp Direct</strong>
+                <span><a class="contact-link" href="tel:+94779139766">+94 77 913 9766</a> · <a class="contact-link" href="https://wa.me/94779139766" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div>
-                <strong>Email &amp; Partner Desk</strong>
-                <span>advisory@bizbridge-hub.example · +94 00 000 0000</span>
+                <strong>Email Addresses</strong>
+                <span>
+                  <a class="contact-link" href="mailto:rapskandy@yahoo.com">rapskandy@yahoo.com</a><br />
+                  <a class="contact-link" href="mailto:prashantha.sampath2020@gmail.com">prashantha.sampath2020@gmail.com</a><br />
+                  <a class="contact-link" href="mailto:bizwinideas2021@gmail.com" style="font-weight:500; font-size:0.82rem;">bizwinideas2021@gmail.com</a>
+                </span>
               </div>
             </div>
           </div>
@@ -553,13 +687,16 @@
       <div class="footer-grid">
         <div>
           <div class="brand" style="color:#fff; margin-bottom:0.85rem;">
-            <span class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-            </span>
-            <span>BizBridge<span class="brand-sub" style="color:rgba(255,255,255,0.58);">Consultation &amp; Support</span></span>
+            <img src="assets/bizwin-logo.jpg" alt="BIZ WIN IDEAS Logo" class="brand-logo-img" />
+            <span>BIZ WIN IDEAS<span class="brand-sub" style="color:rgba(255,255,255,0.62);">Training · Counselling · Linkages</span></span>
           </div>
           <p style="font-size:0.88rem; max-width:300px; line-height:1.65;">
             Empowering entrepreneurs, micro-enterprises, and SMEs through integrated business advisory, learning media, and evidence-driven dashboards.
+          </p>
+          <p style="font-size:0.84rem; margin-top:0.85rem; line-height:1.7;">
+            <strong style="color:#fff;">Call / WhatsApp:</strong> <a href="tel:+94779139766" style="color:var(--amber-400);">+94 77 913 9766</a><br />
+            <a href="mailto:rapskandy@yahoo.com" style="color:rgba(255,255,255,0.78);">rapskandy@yahoo.com</a><br />
+            <a href="mailto:prashantha.sampath2020@gmail.com" style="color:rgba(255,255,255,0.78);">prashantha.sampath2020@gmail.com</a>
           </p>
         </div>
 
@@ -597,8 +734,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 BizBridge Consultation &amp; Support Services. All rights reserved.</span>
-        <span>Built for offline &amp; online use · Persistent local IndexedDB storage</span>
+        <span>© 2026 BIZ WIN IDEAS — Business Consultation &amp; Support Services. All rights reserved.</span>
+        <span>Built with Three.js 3D · Persistent local IndexedDB storage</span>
       </div>
     </div>
   </footer>
@@ -825,11 +962,20 @@
     </div>
   </div>
 
+  <!-- Floating WhatsApp Quick Contact -->
+  <a class="whatsapp-fab" href="https://wa.me/94779139766?text=Hello%20BIZ%20WIN%20IDEAS%2C%20I%20would%20like%20business%20consultation%20support." target="_blank" rel="noopener" aria-label="Chat on WhatsApp with BIZ WIN IDEAS">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
   <!-- Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous"></script>
   <script src="db.js"></script>
   <script src="charts.js"></script>
+  <script src="three-scene.js"></script>
+  <script src="promo-video.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

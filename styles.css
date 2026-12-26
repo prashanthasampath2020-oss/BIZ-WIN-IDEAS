@@ -1,5 +1,5 @@
 /* ============================================================================
-   BizBridge — Business Consultation & Entrepreneurship Support Services
+   BIZ WIN IDEAS — Business Consultation & Entrepreneurship Support Services
    Editorial Design System: Deep Forest Emerald · Warm Ivory · Amber Highlight
    ============================================================================ */
 
@@ -1922,6 +1922,371 @@ a {
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- BIZ WIN IDEAS Brand Logo & 3D Scenes ---------- */
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 2px solid var(--amber-500);
+  box-shadow: 0 4px 14px rgba(15, 61, 52, 0.24);
+  flex-shrink: 0;
+  background: #e6eb2c;
+}
+
+.hero-three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.hero-photo-frame,
+.service-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Interactive 3D Ecosystem Showcase */
+.eco-section {
+  background: linear-gradient(165deg, #071f1a 0%, #0d332c 55%, #092620 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eco-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+
+.eco-header .section-title {
+  color: #FFFFFF;
+  margin: 0.65rem 0 0.45rem;
+}
+
+.eco-header .section-subtitle {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.eco-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.eco-preset-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all var(--transition);
+  backdrop-filter: blur(8px);
+}
+
+.eco-preset-btn:hover,
+.eco-preset-btn.active {
+  background: var(--amber-500);
+  color: #141918;
+  border-color: var(--amber-500);
+}
+
+.eco-stage {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(231, 164, 78, 0.22);
+  background: radial-gradient(circle at 50% 48%, rgba(25, 122, 99, 0.22) 0%, rgba(7, 31, 26, 0.85) 70%);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35), inset 0 0 60px rgba(231, 164, 78, 0.06);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.eco-stage.dragging {
+  cursor: grabbing;
+}
+
+.eco-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.eco-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eco-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: opacity 150ms ease, background 180ms ease, border-color 180ms ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.eco-label--service {
+  background: rgba(9, 38, 32, 0.78);
+  color: #FFFFFF;
+}
+
+.eco-label--service:hover {
+  background: var(--amber-500);
+  color: #141918;
+  border-color: var(--amber-500);
+}
+
+.eco-label--stage {
+  background: rgba(217, 138, 43, 0.22);
+  color: var(--amber-400);
+  border-color: rgba(231, 164, 78, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+}
+
+.eco-label--stage:hover {
+  background: var(--amber-500);
+  color: #141918;
+}
+
+.eco-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.eco-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(7, 31, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Floating WhatsApp Contact Pill */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 1.35rem;
+  left: 1.35rem;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  background: #1FA855;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 12px 28px rgba(31, 168, 85, 0.38);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.whatsapp-fab:hover {
+  background: #178C46;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(31, 168, 85, 0.48);
+}
+
+.contact-link {
+  color: var(--emerald-700);
+  font-weight: 650;
+  transition: color var(--transition);
+}
+
+.contact-link:hover {
+  color: var(--amber-600);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .eco-stage {
+    height: 360px;
+  }
+  .whatsapp-fab span {
+    display: none;
+  }
+  .whatsapp-fab {
+    padding: 0.82rem;
+    border-radius: 50%;
+  }
+}
+
+/* ---------- Promo Video Cinema & Branded MSME Posters ---------- */
+.promo-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: #071f1a;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(217, 138, 43, 0.35);
+}
+
+.promo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.promo-toolbar {
+  margin-top: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-controls-left,
+.promo-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.promo-time {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-500);
+  padding: 0 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.promo-scene-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  justify-content: center;
+}
+
+.promo-dot-btn {
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-700);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.promo-dot-btn:hover,
+.promo-dot-btn.active {
+  background: var(--emerald-900);
+  color: #FFFFFF;
+  border-color: var(--emerald-900);
+}
+
+.branded-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.2rem;
+}
+
+.branded-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.branded-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.branded-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.branded-card-foot {
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.branded-card-foot strong {
+  font-size: 0.9rem;
+  color: var(--emerald-950);
+  display: block;
+}
+
+.branded-card-foot small {
+  font-size: 0.75rem;
+  color: var(--ink-500);
+}
+
+@media (max-width: 1024px) {
+  .branded-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .branded-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Print Canvas support */

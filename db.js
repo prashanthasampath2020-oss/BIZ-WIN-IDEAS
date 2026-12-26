@@ -1,5 +1,5 @@
 /**
- * BizBridge IndexedDB Persistence & Seed Data Layer
+ * BIZ WIN IDEAS IndexedDB Persistence & Seed Data Layer
  * Stores uploaded Photos, Videos, PDFs (real Blobs), Dashboard Records,
  * Custom Embedded Dashboards, and Consultation Inquiries locally in the browser.
  */
@@ -157,8 +157,8 @@ const BizDB = (() => {
       '0.851 0.541 0.169 rg',
       '0 706 612 6 re f',
       '1 1 1 rg',
-      'BT /F2 20 Tf 48 752 Td (' + esc('BizBridge Consultation Hub') + ') Tj ET',
-      'BT /F1 11 Tf 48 730 Td (' + esc('Business Consultation & Entrepreneurship Support Services') + ') Tj ET',
+      'BT /F2 20 Tf 48 752 Td (' + esc('BIZ WIN IDEAS') + ') Tj ET',
+      'BT /F1 11 Tf 48 730 Td (' + esc('Training & Development  |  BIZ Counselling & Market Linkages  |  +94 77 913 9766') + ') Tj ET',
       '0.094 0.125 0.118 rg',
       'BT /F2 18 Tf 48 660 Td (' + esc(title) + ') Tj ET',
       '0.349 0.400 0.384 rg',
@@ -199,9 +199,9 @@ const BizDB = (() => {
     draw.push(`48 ${boxY} 516 74 re f`);
     draw.push('0.059 0.239 0.204 rg');
     draw.push(`48 ${boxY} 5 74 re f`);
-    draw.push('BT /F2 11 Tf 66 ' + (boxY + 50) + ' Td (Next Step with BizBridge Advisory) Tj ET');
+    draw.push('BT /F2 11 Tf 66 ' + (boxY + 50) + ' Td (Next Step with BIZ WIN IDEAS Advisory) Tj ET');
     draw.push('0.28 0.33 0.31 rg');
-    draw.push('BT /F1 9.5 Tf 66 ' + (boxY + 32) + ' Td (Bring this guide to your next counselling or mentoring check-in session.) Tj ET');
+    draw.push('BT /F1 9.5 Tf 66 ' + (boxY + 32) + ' Td (Call / WhatsApp: +94 77 913 9766  |  Email: rapskandy@yahoo.com) Tj ET');
     draw.push('BT /F1 9.5 Tf 66 ' + (boxY + 17) + ' Td (Use the online Business Model Canvas & Dashboard tracker to log progress.) Tj ET');
 
     // Footer
@@ -249,7 +249,7 @@ const BizDB = (() => {
         'Identify 2 quick pilot channels (local retail, community WhatsApp groups, or wholesale buyer).',
         'Map your concept into the 9-block Business Model Canvas and schedule a feasibility review.'
       ],
-      'BizBridge Resource Library  |  Idea Validation Toolkit  |  Sample Downloadable PDF'
+      'BIZ WIN IDEAS Resource Library  |  Idea Validation Toolkit  |  +94 77 913 9766'
     );
 
     const pdf2 = createSamplePdfBlob(
@@ -263,7 +263,7 @@ const BizDB = (() => {
         'Track buyer feedback systematically after every shipment to reduce returns and boost retention.',
         'Expand into at least two complementary sales channels to lower dependency on a single buyer.'
       ],
-      'BizBridge Resource Library  |  Market Linkages Guide  |  Sample Downloadable PDF'
+      'BIZ WIN IDEAS Resource Library  |  Market Linkages Guide  |  +94 77 913 9766'
     );
 
     const pdf3 = createSamplePdfBlob(
@@ -275,9 +275,9 @@ const BizDB = (() => {
         'Record employment impact: total staff, women-led jobs, youth trainees, and hours worked.',
         'Log market linkage outcomes: new buyers signed, trade fair leads, and contract values.',
         'Compare baseline, midline, and current quarter indicators against agreed SMART targets.',
-        'Upload your monthly CSV sheet to the BizBridge Dashboard tab to refresh charts automatically.'
+        'Upload your monthly CSV sheet to the BIZ WIN IDEAS Dashboard tab to refresh charts automatically.'
       ],
-      'BizBridge Resource Library  |  M&E Scorecard Template  |  Sample Downloadable PDF'
+      'BIZ WIN IDEAS Resource Library  |  M&E Scorecard Template  |  +94 77 913 9766'
     );
 
     return [

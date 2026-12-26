@@ -1,5 +1,5 @@
 /**
- * BizBridge Main Application Controller
+ * BIZ WIN IDEAS Main Application Controller
  * Handles:
  *  - Business Journey Tabs + Interactive Idea Generator + Launch Readiness Checklist + Improvement Diagnostic
  *  - 7 Consultation Support Services Grid + Detail Modal
@@ -1310,7 +1310,7 @@
     });
 
     $('btnDownloadCsvTemplate').addEventListener('click', () => {
-      downloadCsvFile('BizBridge_Dashboard_Template.csv', [
+      downloadCsvFile('BIZ_WIN_IDEAS_Dashboard_Template.csv', [
         { businessName: 'Highland Honey Co.', sector: 'Agri-Business', stage: 'improvement', service: 'Market Linkages', month: 'Dec', revenueGrowth: 36, linkageValue: 5400, trainees: 7, status: 'Completed' },
         { businessName: 'EcoCraft Bags', sector: 'Crafts & Retail', stage: 'starting', service: 'Training & Development', month: 'Dec', revenueGrowth: 24, linkageValue: 2800, trainees: 5, status: 'Active' }
       ]);
@@ -1318,7 +1318,7 @@
     });
 
     $('btnExportCsv').addEventListener('click', () => {
-      downloadCsvFile('BizBridge_Portfolio_Export.csv', getFilteredRecords());
+      downloadCsvFile('BIZ_WIN_IDEAS_Portfolio_Export.csv', getFilteredRecords());
       toast('Filtered dashboard data exported as CSV.');
     });
 
@@ -1441,6 +1441,48 @@
     renderDashboards();
     initBmc();
     updateHeroStats();
+
+    // Launch Three.js creative 3D scenes & card perspective tilt
+    if (window.BizThree) {
+      BizThree.initHeroConstellation();
+      BizThree.initEcosystem3D(
+        (serviceId) => openServiceModal(serviceId),
+        (stage) => {
+          renderJourneyPanel(stage);
+          $('journey').scrollIntoView({ behavior: 'smooth' });
+        }
+      );
+      BizThree.initCard3DTilt();
+    }
+
+    // Launch Sri Lankan MSME Promotional Video Player & WebM Exporter
+    if (window.BizPromoVideo) {
+      BizPromoVideo.init();
+    }
+
+    // Click any branded poster to preview large in viewer modal
+    document.querySelectorAll('[data-preview-branded]').forEach(img => {
+      img.addEventListener('click', () => {
+        const title = img.dataset.previewBranded;
+        $('viewerTitle').textContent = 'BIZ WIN IDEAS — ' + title;
+        $('viewerMeta').textContent = 'Branded Promotional Poster · 1280×720 HD JPG · +94 77 913 9766';
+        $('viewerBody').innerHTML = `<img class="viewer-photo" src="${escapeHtml(img.getAttribute('src'))}" alt="${escapeHtml(title)}" />`;
+        const actions = $('viewerFooterActions');
+        actions.innerHTML = '';
+        const dl = document.createElement('a');
+        dl.className = 'btn btn--amber btn--sm';
+        dl.href = img.getAttribute('src');
+        dl.download = img.getAttribute('src').split('/').pop();
+        dl.textContent = '⬇ Download Poster';
+        actions.appendChild(dl);
+        const cls = document.createElement('button');
+        cls.className = 'btn btn--outline btn--sm';
+        cls.textContent = 'Close';
+        cls.onclick = () => closeModal('viewerModal');
+        actions.appendChild(cls);
+        openModal('viewerModal');
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', boot);

@@ -1,5 +1,5 @@
 /**
- * BizBridge Lightweight Interactive SVG Chart Engine
+ * BIZ WIN IDEAS Lightweight Interactive SVG Chart Engine
  * Zero external dependencies — crisp vector rendering on all displays with interactive hover tooltips.
  */
 

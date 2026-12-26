@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizBridge — Business Consultation &amp; Support Services</title>
+  <meta name="description" content="Business consultation support hub for idea generation, business starting, and business improvements — featuring market linkages, training, mentoring, M&E, photo/video/PDF uploads, and interactive dashboards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================== Navigation ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="BizBridge Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"></path>
+            <path d="M17 7h4v4"></path>
+          </svg>
+        </span>
+        <span>
+          BizBridge
+          <span class="brand-sub">Consultation &amp; Support</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#journey">Growth Journey</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#media">Media &amp; PDFs</a></li>
+          <li><a href="#dashboards">Dashboards</a></li>
+          <li><a href="#canvas-section">Model Canvas</a></li>
+          <li><a href="#contact">Consult Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn--outline btn--sm" id="btnOpenInquiries" type="button" title="View saved consultation requests">
+          Inquiries <span id="inquiryCountBadge" class="chip" style="padding:0.1rem 0.45rem">0</span>
+        </button>
+        <button class="btn btn--amber btn--sm" id="btnNavUpload" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Files
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== Hero Section ======================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow eyebrow--light">End-to-End Business Support Hub</span>
+          <h1 class="hero-title">
+            Turn <span>Business Ideas</span> Into Thriving Enterprises
+          </h1>
+          <p class="hero-lead">
+            A complete consultation platform guiding entrepreneurs from spark to scale — combining market linkages, business intelligence, training, mentoring, follow-up counselling, M&amp;E dashboards, and uploadable media &amp; PDF toolkits.
+          </p>
+          <div class="hero-ctas">
+            <a href="#journey" class="btn btn--amber">Explore Growth Journey</a>
+            <a href="#media" class="btn btn--outline-light">Open Media &amp; PDF Hub</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="hero-stat-num" id="heroStatBusinesses">18</span>
+              <span class="hero-stat-lbl">Businesses Tracked</span>
+            </div>
+            <div>
+              <span class="hero-stat-num">7</span>
+              <span class="hero-stat-lbl">Core Support Services</span>
+            </div>
+            <div>
+              <span class="hero-stat-num" id="heroStatResources">9</span>
+              <span class="hero-stat-lbl">Photos, Videos &amp; PDFs</span>
+            </div>
+            <div>
+              <span class="hero-stat-num" id="heroStatGrowth">+34%</span>
+              <span class="hero-stat-lbl">Avg. Revenue Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/hero-consulting.jpg" alt="Business advisors collaborating with local entrepreneurs over growth plans" loading="eager" />
+          </div>
+          <div class="hero-float-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Upload Photos · Videos · PDFs · Dashboards
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            </div>
+            <div>
+              <strong id="heroFloatLinkage">$87,000</strong>
+              <span>Active Market Linkage Value</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3-Stage Business Journey ======================== -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Your Business Growth Journey</span>
+          <h2 class="section-title">From First Idea to Sustainable Growth</h2>
+          <p class="section-subtitle">
+            Every enterprise needs the right guidance at the right moment. Select your stage below to explore practical steps, tailored support services, and interactive tools.
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <div class="journey-tabs" role="tablist" aria-label="Business Journey Stages">
+            <button class="journey-tab active" data-stage="idea" role="tab" aria-selected="true" type="button">
+              <span class="step-dot">1</span> Business Idea Generation
+            </button>
+            <button class="journey-tab" data-stage="starting" role="tab" aria-selected="false" type="button">
+              <span class="step-dot">2</span> Business Starting
+            </button>
+            <button class="journey-tab" data-stage="improvement" role="tab" aria-selected="false" type="button">
+              <span class="step-dot">3</span> Business Improvements
+            </button>
+          </div>
+        </div>
+
+        <div id="journeyPanel" class="journey-panel" aria-live="polite"></div>
+
+        <div class="pillars-row">
+          <div class="pillar-card" data-jump-stage="idea">
+            <span class="pillar-num">01</span>
+            <h4>Generate &amp; Validate Ideas</h4>
+            <p>Turn local opportunities into viable concepts with sector intelligence, feasibility checks, and our interactive idea generator.</p>
+          </div>
+          <div class="pillar-card" data-jump-stage="starting">
+            <span class="pillar-num">02</span>
+            <h4>Launch With Confidence</h4>
+            <p>Structure your business model, complete registration steps, attend practical trainings, and secure your very first buyers.</p>
+          </div>
+          <div class="pillar-card" data-jump-stage="improvement">
+            <span class="pillar-num">03</span>
+            <h4>Improve, Track &amp; Scale</h4>
+            <p>Grow margins with regular follow-up counselling, experienced mentors, buyer linkages, and live M&amp;E performance dashboards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Core Services Section ======================== -->
+    <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Consultation Support Services</span>
+            <h2 class="section-title">Seven Integrated Pillars of Support</h2>
+            <p class="section-subtitle">
+              Practical advisory designed to strengthen entrepreneurs, startups, and SMEs. Click any service to inspect deliverables, view related files, or request tailored support.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn--primary">Book Advisory Session</a>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== Uploadable Media & PDF Hub ======================== -->
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Media, Learning &amp; Document Library</span>
+            <h2 class="section-title">Photos, Videos &amp; PDF Resource Hub</h2>
+            <p class="section-subtitle">
+              Upload new field photos, training videos, YouTube/Vimeo links, and PDF toolkits directly from your device. Everything is saved persistently in your browser.
+            </p>
+          </div>
+          <button class="btn btn--amber" id="btnOpenUploadModal" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Upload New Resource
+          </button>
+        </div>
+
+        <!-- Inline drag-and-drop strip -->
+        <div class="dropzone-strip" id="inlineDropzone">
+          <div class="dropzone-left">
+            <div class="dropzone-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <h4>Drag &amp; drop Photos, Videos, or PDF files right here</h4>
+              <p>Supports JPG/PNG/WebP images, MP4/WebM videos, YouTube/Vimeo links, and PDF documents (stored securely on this device via IndexedDB).</p>
+            </div>
+          </div>
+          <div class="dropzone-actions">
+            <button class="btn btn--outline btn--sm" data-quick-upload="photo" type="button">+ Photo</button>
+            <button class="btn btn--outline btn--sm" data-quick-upload="video" type="button">+ Video</button>
+            <button class="btn btn--outline btn--sm" data-quick-upload="pdf" type="button">+ PDF</button>
+          </div>
+        </div>
+
+        <!-- Filter & search bar -->
+        <div class="hub-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter media type">
+            <button class="filter-tab active" data-media-type="all" type="button">All <span class="count" id="countAll">0</span></button>
+            <button class="filter-tab" data-media-type="photo" type="button">Photos <span class="count" id="countPhoto">0</span></button>
+            <button class="filter-tab" data-media-type="video" type="button">Videos <span class="count" id="countVideo">0</span></button>
+            <button class="filter-tab" data-media-type="pdf" type="button">PDF Files <span class="count" id="countPdf">0</span></button>
+          </div>
+
+          <div class="hub-controls">
+            <select class="select" id="mediaServiceFilter" style="width:auto; min-width:170px; border-radius:999px; padding:0.5rem 0.9rem;">
+              <option value="all">All Services</option>
+            </select>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="input" id="mediaSearchInput" type="search" placeholder="Search title, tag, stage…" />
+            </div>
+          </div>
+        </div>
+
+        <div class="storage-bar">
+          <span id="storageSummary">Local Vault: calculating storage…</span>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn--ghost btn--sm" id="btnResetDemo" type="button">Restore Demo Samples</button>
+          </div>
+        </div>
+
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== Interactive Business Dashboards ======================== -->
+    <section class="section section--alt" id="dashboards">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Monitoring &amp; Evaluation Analytics</span>
+            <h2 class="section-title">Interactive Business Dashboards</h2>
+            <p class="section-subtitle">
+              Track portfolio performance, revenue growth, trainings, and market linkages in real time. Upload your own CSV/JSON data or add custom records &amp; embedded dashboard links.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button class="btn btn--outline btn--sm" id="btnDownloadCsvTemplate" type="button">Sample CSV Template</button>
+            <button class="btn btn--primary btn--sm" id="btnAddRecord" type="button">+ Log Business Record</button>
+          </div>
+        </div>
+
+        <div class="dash-toolbar">
+          <div class="dash-filters">
+            <select class="select" id="dashStageFilter" aria-label="Filter by business stage">
+              <option value="all">All Journey Stages</option>
+              <option value="idea">Idea Generation</option>
+              <option value="starting">Business Starting</option>
+              <option value="improvement">Business Improvements</option>
+            </select>
+            <select class="select" id="dashSectorFilter" aria-label="Filter by sector">
+              <option value="all">All Sectors</option>
+            </select>
+            <select class="select" id="dashStatusFilter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Active">Active</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+          </div>
+          <div class="dash-actions">
+            <input type="file" id="csvUploadInput" accept=".csv,.json" hidden />
+            <button class="btn btn--amber btn--sm" id="btnUploadCsv" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload CSV / JSON
+            </button>
+            <button class="btn btn--outline btn--sm" id="btnExportCsv" type="button">Export CSV</button>
+            <button class="btn btn--outline btn--sm" id="btnAddEmbedDashboard" type="button">+ Embed Dashboard</button>
+          </div>
+        </div>
+
+        <!-- KPI cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-card--accent">
+            <span class="kpi-label">Businesses Supported</span>
+            <span class="kpi-value" id="kpiTotalBusinesses">0</span>
+            <span class="kpi-trend" id="kpiCompletedNote">0 completed milestones</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg. Revenue Growth</span>
+            <span class="kpi-value" id="kpiAvgGrowth">0%</span>
+            <span class="kpi-trend">Across filtered portfolio</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Linkage Value</span>
+            <span class="kpi-value" id="kpiLinkageValue">$0</span>
+            <span class="kpi-trend">Verified buyer contracts</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">People Trained</span>
+            <span class="kpi-value" id="kpiTrainees">0</span>
+            <span class="kpi-trend">Workshops &amp; mentoring</span>
+          </div>
+        </div>
+
+        <!-- Charts row 1 -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h4>Monthly Revenue Growth &amp; Market Linkages</h4>
+                <span>Hover any bar or point to inspect monthly details</span>
+              </div>
+              <div class="chart-legend-inline">
+                <span><i style="background:#197A63"></i>Growth %</span>
+                <span><i style="background:#D98A2B"></i>Linkage ($)</span>
+              </div>
+            </div>
+            <div id="chartMonthly"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h4>Portfolio by Business Stage</h4>
+                <span>Distribution across the 3 journey phases</span>
+              </div>
+            </div>
+            <div id="chartStageDonut"></div>
+          </div>
+        </div>
+
+        <!-- Charts row 2 -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h4>M&amp;E Service Target Achievement</h4>
+                <span>Actual vs. annual consultation targets across all 7 services</span>
+              </div>
+            </div>
+            <div id="chartTargets"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h4>Top Sectors by Market Linkage Value</h4>
+                <span>Hover to compare growth &amp; training reach</span>
+              </div>
+            </div>
+            <div id="chartSectors"></div>
+          </div>
+        </div>
+
+        <!-- Embedded Custom Dashboards (Power BI / Looker Studio / Tableau) -->
+        <div id="embeddedDashboardsWrap" style="margin-top:1.75rem; display:none;">
+          <h4 style="margin:0 0 0.4rem; color:var(--emerald-950); font-size:1.12rem;">Embedded External Dashboards</h4>
+          <p style="margin:0 0 1rem; font-size:0.86rem; color:var(--ink-500);">Live links attached from Power BI, Google Looker Studio, Tableau Public, or custom reporting tools.</p>
+          <div class="embed-grid" id="embeddedDashboardsGrid"></div>
+        </div>
+
+        <!-- Data table -->
+        <div class="table-wrap">
+          <div class="table-head-bar">
+            <div>
+              <strong style="color:var(--emerald-950); font-size:0.98rem;">Business Performance Records</strong>
+              <span id="tableCountNote" style="color:var(--ink-500); font-size:0.82rem; margin-left:0.6rem;">0 rows</span>
+            </div>
+            <div class="search-box" style="min-width:210px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="input" id="dashTableSearch" type="search" placeholder="Search businesses…" />
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Business Name</th>
+                  <th>Sector</th>
+                  <th>Stage</th>
+                  <th>Primary Service</th>
+                  <th>Month</th>
+                  <th>Growth</th>
+                  <th>Linkage ($)</th>
+                  <th>Trainees</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dashTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Business Model Canvas Tool ======================== -->
+    <section class="section section--cream" id="canvas-section">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Interactive Planning Toolkit</span>
+            <h2 class="section-title">New Business Model Canvas Builder</h2>
+            <p class="section-subtitle">
+              Map your new venture or redesign an existing business across all 9 building blocks. Drafts auto-save in your browser and can be printed directly to PDF.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button class="btn btn--outline btn--sm" id="btnLoadSampleBmc" type="button">Load Example</button>
+            <button class="btn btn--outline btn--sm" id="btnClearBmc" type="button">Clear</button>
+            <button class="btn btn--primary btn--sm" id="btnPrintBmc" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="bmc-grid" id="bmcGrid">
+          <div class="bmc-block bmc-block--tall">
+            <label for="bmc-partners">Key Partners</label>
+            <textarea id="bmc-partners" placeholder="Suppliers, buyers, cooperatives, banks, NGOs…"></textarea>
+          </div>
+          <div class="bmc-block">
+            <label for="bmc-activities">Key Activities</label>
+            <textarea id="bmc-activities" placeholder="Production, sourcing, quality checks, marketing…"></textarea>
+          </div>
+          <div class="bmc-block bmc-block--tall">
+            <label for="bmc-value">Value Propositions</label>
+            <textarea id="bmc-value" placeholder="What unique problem do you solve better than alternatives?"></textarea>
+          </div>
+          <div class="bmc-block">
+            <label for="bmc-relationships">Customer Relationships</label>
+            <textarea id="bmc-relationships" placeholder="Personal service, WhatsApp support, subscriptions…"></textarea>
+          </div>
+          <div class="bmc-block bmc-block--tall">
+            <label for="bmc-segments">Customer Segments</label>
+            <textarea id="bmc-segments" placeholder="Who pays? Local families, retailers, hotels, youth…"></textarea>
+          </div>
+          <div class="bmc-block">
+            <label for="bmc-resources">Key Resources</label>
+            <textarea id="bmc-resources" placeholder="Tools, skills, brand, working capital, recipes…"></textarea>
+          </div>
+          <div class="bmc-block">
+            <label for="bmc-channels">Channels</label>
+            <textarea id="bmc-channels" placeholder="Wholesale buyers, market stalls, online delivery…"></textarea>
+          </div>
+          <div class="bmc-block bmc-block--wide">
+            <label for="bmc-costs">Cost Structure</label>
+            <textarea id="bmc-costs" placeholder="Raw materials, packaging, transport, staff, utilities…"></textarea>
+          </div>
+          <div class="bmc-block bmc-block--wide3">
+            <label for="bmc-revenue">Revenue Streams</label>
+            <textarea id="bmc-revenue" placeholder="Product sales, bulk contracts, service fees, seasonal bundles…"></textarea>
+          </div>
+        </div>
+        <p id="bmcSavedStatus" style="margin:0.85rem 0 0; font-size:0.8rem; color:var(--ink-500);">Auto-save active — changes stay on this device.</p>
+      </div>
+    </section>
+
+    <!-- ======================== Consultation Request / Contact ======================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Request Advisory Support</span>
+          <h2 class="section-title">Start a Conversation With Our Consultants</h2>
+          <p class="section-subtitle">
+            Need help refining an idea, connecting with buyers, planning a training cohort, or setting up business monitoring dashboards? Submit your details and we’ll log your consultation request.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Business Support &amp; Advisory Center</strong>
+                <span>Walk-in clinics &amp; remote consultation support available</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <strong>Consultation Hours</strong>
+                <span>Monday – Friday: 8:30 AM – 5:00 PM · Field visits by appointment</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Email &amp; Partner Desk</strong>
+                <span>advisory@bizbridge-hub.example · +94 00 000 0000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="contactForm">
+          <h3 style="margin:0 0 0.25rem; font-family:var(--font-display); font-size:1.65rem; font-weight:400; color:var(--emerald-950);">Book a Support Session</h3>
+          <p style="margin:0 0 1.4rem; font-size:0.88rem; color:var(--ink-500);">Requests are saved immediately inside the Inquiries panel in the navigation bar.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reqName">Full Name *</label>
+              <input class="input" id="reqName" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="reqEmail">Email or Phone *</label>
+              <input class="input" id="reqEmail" required placeholder="name@email.com / phone" />
+            </div>
+            <div class="form-group">
+              <label for="reqBusiness">Business / Idea Name</label>
+              <input class="input" id="reqBusiness" placeholder="e.g. Valley Fresh Spices" />
+            </div>
+            <div class="form-group">
+              <label for="reqStage">Business Stage</label>
+              <select class="select" id="reqStage">
+                <option value="Business Idea Generation">Business Idea Generation</option>
+                <option value="Business Starting">Business Starting</option>
+                <option value="Business Improvements">Business Improvements</option>
+              </select>
+            </div>
+            <div class="form-group form-group--full">
+              <label for="reqService">Support Service Needed</label>
+              <select class="select" id="reqService"></select>
+            </div>
+            <div class="form-group form-group--full">
+              <label for="reqMessage">How can we help you? *</label>
+              <textarea class="textarea" id="reqMessage" rows="3" required placeholder="Briefly describe your business goals, challenge, or requested consultation support…"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <span style="font-size:0.78rem; color:var(--ink-400);">Saved locally — ready for follow-up &amp; review.</span>
+            <button class="btn btn--primary" type="submit">Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== Footer ======================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff; margin-bottom:0.85rem;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            </span>
+            <span>BizBridge<span class="brand-sub" style="color:rgba(255,255,255,0.58);">Consultation &amp; Support</span></span>
+          </div>
+          <p style="font-size:0.88rem; max-width:300px; line-height:1.65;">
+            Empowering entrepreneurs, micro-enterprises, and SMEs through integrated business advisory, learning media, and evidence-driven dashboards.
+          </p>
+        </div>
+
+        <div>
+          <h5>Growth Stages</h5>
+          <ul>
+            <li><a href="#journey" data-jump-stage="idea">Business Idea Generation</a></li>
+            <li><a href="#journey" data-jump-stage="starting">Business Starting</a></li>
+            <li><a href="#journey" data-jump-stage="improvement">Business Improvements</a></li>
+            <li><a href="#canvas-section">Model Canvas Builder</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Core Services</h5>
+          <ul>
+            <li><a href="#services">Market Linkages</a></li>
+            <li><a href="#services">Business Information</a></li>
+            <li><a href="#services">Training &amp; Development</a></li>
+            <li><a href="#services">Follow-up &amp; Counselling</a></li>
+            <li><a href="#services">Monitoring &amp; Evaluation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Resources &amp; Tools</h5>
+          <ul>
+            <li><a href="#media">Photo Gallery</a></li>
+            <li><a href="#media">Video Library</a></li>
+            <li><a href="#media">PDF Toolkits</a></li>
+            <li><a href="#dashboards">Live M&amp;E Dashboards</a></li>
+            <li><a href="#contact">Request Consultation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BizBridge Consultation &amp; Support Services. All rights reserved.</span>
+        <span>Built for offline &amp; online use · Persistent local IndexedDB storage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== MODALS ======================== -->
+
+  <!-- Upload Photo / Video / PDF Modal -->
+  <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="uploadModalTitle">Upload Photo, Video, or PDF</h3>
+        <button class="modal-close" data-close-modal="uploadModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="uploadForm">
+        <div class="modal-body" style="display:grid; gap:1rem;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="upType">Resource Type</label>
+              <select class="select" id="upType">
+                <option value="photo">Photo (JPG, PNG, WebP)</option>
+                <option value="video">Video (MP4, WebM or URL)</option>
+                <option value="pdf">PDF Document</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="upStage">Business Stage</label>
+              <select class="select" id="upStage">
+                <option value="idea">Idea Generation</option>
+                <option value="starting">Business Starting</option>
+                <option value="improvement">Business Improvements</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="upload-drop-area" id="modalDropArea">
+            <input type="file" id="upFileInput" hidden accept="image/*" />
+            <p style="margin:0; font-weight:700; color:var(--emerald-950);">Click to choose a file or drag &amp; drop here</p>
+            <p id="upAcceptHint" style="margin:0.25rem 0 0; font-size:0.82rem; color:var(--ink-500);">Supports JPG, PNG, WebP, GIF</p>
+            <div id="upFileChosen"></div>
+          </div>
+
+          <div class="form-group" id="upVideoUrlGroup" style="display:none;">
+            <label for="upExternalUrl">Or Paste Video Link (YouTube / Vimeo / Direct MP4 URL)</label>
+            <input class="input" id="upExternalUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group form-group--full">
+              <label for="upTitle">Title *</label>
+              <input class="input" id="upTitle" required placeholder="e.g. Regional Buyer Linkage Workshop Photos" />
+            </div>
+            <div class="form-group">
+              <label for="upService">Related Service</label>
+              <select class="select" id="upService"></select>
+            </div>
+            <div class="form-group">
+              <label for="upDate">Date</label>
+              <input class="input" id="upDate" type="date" />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="upDesc">Short Description</label>
+              <textarea class="textarea" id="upDesc" rows="2" placeholder="Context, key highlights, or how entrepreneurs should use this resource…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn--outline" data-close-modal="uploadModal" type="button">Cancel</button>
+          <button class="btn btn--amber" type="submit">Save to Hub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Viewer Modal (Photo Lightbox / Video Player / PDF Reader) -->
+  <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true">
+    <div class="modal modal--wide">
+      <div class="modal-head">
+        <h3 id="viewerTitle">Preview</h3>
+        <button class="modal-close" data-close-modal="viewerModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="viewerBody"></div>
+      <div class="modal-foot" style="justify-content:space-between; flex-wrap:wrap;">
+        <div id="viewerMeta" style="font-size:0.83rem; color:var(--ink-500);"></div>
+        <div style="display:flex; gap:0.55rem;" id="viewerFooterActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="serviceModalTitle">Service Details</h3>
+        <button class="modal-close" data-close-modal="serviceModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="serviceModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" data-close-modal="serviceModal" type="button">Close</button>
+        <button class="btn btn--primary" id="btnRequestThisService" type="button">Request This Service</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Dashboard Business Record Modal -->
+  <div class="modal-backdrop" id="recordModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Log Business Performance Record</h3>
+        <button class="modal-close" data-close-modal="recordModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="recordForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="recBusiness">Business Name *</label>
+              <input class="input" id="recBusiness" required placeholder="e.g. Emerald Tea Pack" />
+            </div>
+            <div class="form-group">
+              <label for="recSector">Sector *</label>
+              <input class="input" id="recSector" required placeholder="e.g. Agri-Business" list="sectorSuggestions" />
+              <datalist id="sectorSuggestions">
+                <option value="Agri-Business"></option>
+                <option value="Food Processing"></option>
+                <option value="Crafts & Retail"></option>
+                <option value="Digital Services"></option>
+                <option value="Services"></option>
+                <option value="Manufacturing"></option>
+                <option value="Tourism"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="recStage">Journey Stage</label>
+              <select class="select" id="recStage">
+                <option value="idea">Idea Generation</option>
+                <option value="starting">Business Starting</option>
+                <option value="improvement">Business Improvements</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="recService">Primary Service</label>
+              <select class="select" id="recService"></select>
+            </div>
+            <div class="form-group">
+              <label for="recMonth">Month</label>
+              <select class="select" id="recMonth">
+                <option>Jul</option><option>Aug</option><option>Sep</option>
+                <option>Oct</option><option>Nov</option><option selected>Dec</option>
+                <option>Jan</option><option>Feb</option><option>Mar</option>
+                <option>Apr</option><option>May</option><option>Jun</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="recStatus">Status</label>
+              <select class="select" id="recStatus">
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="In Progress">In Progress</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="recGrowth">Revenue Growth (%)</label>
+              <input class="input" id="recGrowth" type="number" step="0.1" value="20" required />
+            </div>
+            <div class="form-group">
+              <label for="recLinkage">Market Linkage Value ($)</label>
+              <input class="input" id="recLinkage" type="number" min="0" value="2500" required />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="recTrainees">People Trained / Supported</label>
+              <input class="input" id="recTrainees" type="number" min="0" value="4" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn--outline" data-close-modal="recordModal" type="button">Cancel</button>
+          <button class="btn btn--primary" type="submit">Add to Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Embedded Dashboard Modal -->
+  <div class="modal-backdrop" id="embedModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Embed External Dashboard</h3>
+        <button class="modal-close" data-close-modal="embedModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="embedForm">
+        <div class="modal-body" style="display:grid; gap:1rem;">
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-500);">Attach a live shareable link from <strong>Power BI</strong>, <strong>Google Looker Studio</strong>, <strong>Tableau Public</strong>, or any web dashboard.</p>
+          <div class="form-group">
+            <label for="embedTitle">Dashboard Title *</label>
+            <input class="input" id="embedTitle" required placeholder="e.g. Regional SME Sales Dashboard" />
+          </div>
+          <div class="form-group">
+            <label for="embedUrl">Embed URL (https://…) *</label>
+            <input class="input" id="embedUrl" type="url" required placeholder="https://lookerstudio.google.com/embed/..." />
+          </div>
+          <div class="form-group">
+            <label for="embedNote">Description</label>
+            <input class="input" id="embedNote" placeholder="Key metrics tracked in this dashboard" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn--outline" data-close-modal="embedModal" type="button">Cancel</button>
+          <button class="btn btn--primary" type="submit">Attach Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved Consultation Inquiries Modal -->
+  <div class="modal-backdrop" id="inquiriesModal" role="dialog" aria-modal="true">
+    <div class="modal modal--wide">
+      <div class="modal-head">
+        <h3>Saved Consultation Requests</h3>
+        <button class="modal-close" data-close-modal="inquiriesModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="inquiriesListBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" data-close-modal="inquiriesModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="db.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

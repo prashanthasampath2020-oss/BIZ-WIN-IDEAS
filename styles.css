@@ -3457,6 +3457,33 @@ a {
   .ft-grid, .tk-kpi-strip { grid-template-columns: 1fr; }
 }
 
+.sl-map-stage--photo {
+  background: #FFFFFF;
+  border: 2px solid rgba(217, 138, 43, 0.42);
+  padding: 0.9rem 0.9rem 1.1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.sl-map-stage--photo .sl-map-svg {
+  max-height: 620px;
+  border-radius: 14px;
+}
+
+.sl-pin-group {
+  cursor: pointer;
+  transition: transform 200ms ease;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.sl-pin-group:hover {
+  transform: scale(1.14);
+}
+
+.sl-pin-group.selected {
+  transform: scale(1.18);
+}
+
 /* Print Canvas support */
 @media print {
   .navbar, .hero, #services, #media, #dashboards, #contact, .footer, .modal-backdrop {

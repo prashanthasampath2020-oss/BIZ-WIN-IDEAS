@@ -386,33 +386,33 @@ const BizToolkitsAndMap = (() => {
   /* ============================================================================
      3. INTERACTIVE SRI LANKA DISTRICT MAP & INTEGRATED PROJECTS
      ============================================================================ */
-  // All 25 Districts of Sri Lanka projected cleanly onto a 380×580 SVG canvas
+  // All 25 Districts of Sri Lanka calibrated to exact uploaded map (assets/sri-lanka-districts-map.jpg, 722x950)
   const SL_DISTRICTS = [
-    { name: 'Jaffna', prov: 'Northern', x: 112, y: 54 },
-    { name: 'Kilinochchi', prov: 'Northern', x: 130, y: 92 },
-    { name: 'Mullaitivu', prov: 'Northern', x: 175, y: 112 },
-    { name: 'Mannar', prov: 'Northern', x: 102, y: 132 },
-    { name: 'Vavuniya', prov: 'Northern', x: 162, y: 150 },
-    { name: 'Trincomalee', prov: 'Eastern', x: 238, y: 164 },
-    { name: 'Anuradhapura', prov: 'North Central', x: 156, y: 204 },
-    { name: 'Polonnaruwa', prov: 'North Central', x: 218, y: 238 },
-    { name: 'Puttalam', prov: 'North Western', x: 96, y: 256 },
-    { name: 'Batticaloa', prov: 'Eastern', x: 282, y: 252 },
-    { name: 'Kurunegala', prov: 'North Western', x: 132, y: 298 },
-    { name: 'Matale', prov: 'Central', x: 184, y: 310 },
-    { name: 'Ampara', prov: 'Eastern', x: 300, y: 326 },
-    { name: 'Kandy', prov: 'Central', x: 186, y: 344 },
-    { name: 'Gampaha', prov: 'Western', x: 104, y: 368 },
-    { name: 'Kegalle', prov: 'Sabaragamuwa', x: 146, y: 366 },
-    { name: 'Badulla', prov: 'Uva', x: 234, y: 368 },
-    { name: 'Colombo', prov: 'Western', x: 104, y: 400 },
-    { name: 'Nuwara Eliya', prov: 'Central', x: 192, y: 392 },
-    { name: 'Monaragala', prov: 'Uva', x: 266, y: 416 },
-    { name: 'Kalutara', prov: 'Western', x: 118, y: 438 },
-    { name: 'Ratnapura', prov: 'Sabaragamuwa', x: 166, y: 444 },
-    { name: 'Hambantota', prov: 'Southern', x: 244, y: 488 },
-    { name: 'Galle', prov: 'Southern', x: 132, y: 500 },
-    { name: 'Matara', prov: 'Southern', x: 184, y: 516 }
+    { name: 'Jaffna', prov: 'Northern', x: 242, y: 44 },
+    { name: 'Kilinochchi', prov: 'Northern', x: 268, y: 112 },
+    { name: 'Mullaitivu', prov: 'Northern', x: 332, y: 156 },
+    { name: 'Mannar', prov: 'Northern', x: 222, y: 228 },
+    { name: 'Vavuniya', prov: 'Northern', x: 308, y: 238 },
+    { name: 'Trincomalee', prov: 'Eastern', x: 472, y: 318 },
+    { name: 'Anuradhapura', prov: 'North Central', x: 312, y: 316 },
+    { name: 'Polonnaruwa', prov: 'North Central', x: 446, y: 432 },
+    { name: 'Puttalam', prov: 'North Western', x: 178, y: 422 },
+    { name: 'Batticaloa', prov: 'Eastern', x: 554, y: 454 },
+    { name: 'Kurunegala', prov: 'North Western', x: 254, y: 492 },
+    { name: 'Matale', prov: 'Central', x: 364, y: 526 },
+    { name: 'Ampara', prov: 'Eastern', x: 602, y: 564 },
+    { name: 'Kandy', prov: 'Central', x: 378, y: 618 },
+    { name: 'Badulla', prov: 'Uva', x: 462, y: 626 },
+    { name: 'Gampaha', prov: 'Western', x: 200, y: 634 },
+    { name: 'Kegalle', prov: 'Sabaragamuwa', x: 278, y: 642 },
+    { name: 'Colombo', prov: 'Western', x: 196, y: 708 },
+    { name: 'Nuwara Eliya', prov: 'Central', x: 366, y: 682 },
+    { name: 'Monaragala', prov: 'Uva', x: 538, y: 680 },
+    { name: 'Kalutara', prov: 'Western', x: 232, y: 758 },
+    { name: 'Ratnapura', prov: 'Sabaragamuwa', x: 336, y: 752 },
+    { name: 'Hambantota', prov: 'Southern', x: 470, y: 842 },
+    { name: 'Galle', prov: 'Southern', x: 250, y: 852 },
+    { name: 'Matara', prov: 'Southern', x: 330, y: 868 }
   ];
 
   // Authentic integrated projects seeded from Prashantha Sampath's CV
@@ -524,6 +524,42 @@ const BizToolkitsAndMap = (() => {
       status: 'Completed',
       desc: 'Customized entrepreneurship training, farm management, post-harvest handling, record keeping, and actionable business plan creation.',
       isSeed: true
+    },
+    {
+      id: 'proj-badulla-1',
+      district: 'Badulla',
+      partner: 'BIZ WIN IDEAS & Partners',
+      title: 'Value Chain Development Program',
+      year: '2026',
+      sector: 'Agri & Rural Value Chain',
+      beneficiaries: 'District Producer Groups & MSMEs',
+      status: 'Active',
+      desc: 'Strengthening local agricultural value chains through post-harvest handling, quality upgrading, packaging, business plan formulation, and sustainable B2B market linkages.',
+      isSeed: true
+    },
+    {
+      id: 'proj-kurunegala-1',
+      district: 'Kurunegala',
+      partner: 'BIZ WIN IDEAS (BCM / DMC / WFP)',
+      title: 'Business Continuity with Disaster (BCM) Program',
+      year: '2026',
+      sector: 'Disaster Resilience & BCM',
+      beneficiaries: 'SMEs & Local Business Owners',
+      status: 'Active',
+      desc: 'Practical Business Continuity Management (BCM) training helping enterprises prepare risk plans, safeguard cashflow & inventory, and recover rapidly after floods or climate shocks.',
+      isSeed: true
+    },
+    {
+      id: 'proj-anuradhapura-1',
+      district: 'Anuradhapura',
+      partner: 'BIZ WIN IDEAS & SIYB SL',
+      title: 'Success in Money Management & SIYB Entrepreneurship Programs',
+      year: '2026',
+      sector: 'Financial Literacy & SIYB',
+      beneficiaries: 'Micro-Entrepreneurs & Rural Families',
+      status: 'Active',
+      desc: 'Delivering Success in Money Management financial literacy workshops alongside full ILO-SIYB entrepreneurship training (GYB/SYB/IYB), savings planning, and business formalization.',
+      isSeed: true
     }
   ];
 
@@ -577,7 +613,7 @@ const BizToolkitsAndMap = (() => {
       `;
     }
 
-    // Draw subtle connection lines between Kegalle hub and active districts
+    // Draw subtle connection arcs from Kegalle (BIZ WIN IDEAS hub) to active districts
     const kegalle = SL_DISTRICTS.find(d => d.name === 'Kegalle');
     let linesHtml = '';
     if (kegalle) {
@@ -585,31 +621,33 @@ const BizToolkitsAndMap = (() => {
         if (dName === 'Kegalle') return;
         const d = SL_DISTRICTS.find(item => item.name === dName);
         if (!d) return;
-        linesHtml += `<line x1="${kegalle.x}" y1="${kegalle.y}" x2="${d.x}" y2="${d.y}" stroke="rgba(231,164,78,0.42)" stroke-width="1.4" stroke-dasharray="4 4" />`;
+        linesHtml += `<line x1="${kegalle.x}" y1="${kegalle.y}" x2="${d.x}" y2="${d.y}" stroke="#0F3D34" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 5" />`;
       });
     }
 
-    // Draw all 25 districts (small quiet dots for inactive, glowing 3D pins for active)
+    // Draw interactive 3D teardrop pins on active districts & subtle click dots on inactive districts
     const nodesHtml = SL_DISTRICTS.map(d => {
       const count = projects.filter(p => p.district === d.name).length;
       const isSelected = selectedDistrict === d.name;
       if (count > 0) {
-        const r = Math.min(15, 9 + count * 2);
-        const labelOffsetX = d.x > 210 ? -12 : 14;
-        const anchor = d.x > 210 ? 'end' : 'start';
+        const pinFill = isSelected ? '#D98A2B' : '#0F3D34';
+        const rim = isSelected ? '#FFF3D1' : '#FFD166';
         return `
-          <g class="sl-pin sl-pin--active ${isSelected ? 'selected' : ''}" data-district="${escapeHtml(d.name)}" style="cursor:pointer;">
-            <circle cx="${d.x}" cy="${d.y}" r="${r + 7}" fill="${isSelected ? 'rgba(231,164,78,0.34)' : 'rgba(231,164,78,0.18)'}" class="sl-pulse" />
-            <circle cx="${d.x}" cy="${d.y}" r="${r}" fill="${isSelected ? '#FFD166' : '#D98A2B'}" stroke="#FFFFFF" stroke-width="2" />
-            <text x="${d.x}" y="${d.y + 4}" text-anchor="middle" fill="#141918" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">${count}</text>
-            <text x="${d.x + labelOffsetX}" y="${d.y + 4}" text-anchor="${anchor}" fill="${isSelected ? '#FFD166' : '#FFFFFF'}" font-size="11.5" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" style="paint-order:stroke; stroke:#092620; stroke-width:3.5px;">${escapeHtml(d.name)}</text>
+          <g class="sl-pin-group ${isSelected ? 'selected' : ''}" data-district="${escapeHtml(d.name)}" filter="url(#pinShadow)">
+            <circle cx="${d.x}" cy="${d.y}" r="${isSelected ? 24 : 18}" fill="${isSelected ? 'rgba(217,138,43,0.34)' : 'rgba(15,61,52,0.22)'}" class="sl-pulse" />
+            <path d="M ${d.x} ${d.y} C ${d.x - 20} ${d.y - 20}, ${d.x - 19} ${d.y - 44}, ${d.x} ${d.y - 44} C ${d.x + 19} ${d.y - 44}, ${d.x + 20} ${d.y - 20}, ${d.x} ${d.y} Z"
+              fill="${pinFill}" stroke="${rim}" stroke-width="2.6" />
+            <circle cx="${d.x}" cy="${d.y - 27}" r="11" fill="#FFFFFF" />
+            <text x="${d.x}" y="${d.y - 22}" text-anchor="middle" fill="${pinFill}" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">${count}</text>
+            <circle cx="${d.x}" cy="${d.y}" r="4.5" fill="${rim}" stroke="#0F3D34" stroke-width="1.5" />
+            <title>${escapeHtml(d.name)} — ${count} integrated project${count === 1 ? '' : 's'} (click to view)</title>
           </g>
         `;
       }
       return `
-        <g class="sl-pin ${isSelected ? 'selected' : ''}" data-district="${escapeHtml(d.name)}" style="cursor:pointer;">
-          <circle cx="${d.x}" cy="${d.y}" r="${isSelected ? 6 : 3.6}" fill="${isSelected ? '#4EA892' : 'rgba(255,255,255,0.35)'}" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
-          ${isSelected ? `<text x="${d.x + 10}" y="${d.y + 4}" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">${escapeHtml(d.name)}</text>` : ''}
+        <g class="sl-pin-group ${isSelected ? 'selected' : ''}" data-district="${escapeHtml(d.name)}">
+          <circle cx="${d.x}" cy="${d.y}" r="${isSelected ? 10 : 6}" fill="${isSelected ? '#D98A2B' : 'rgba(15,61,52,0.30)'}" stroke="#FFFFFF" stroke-width="1.8" />
+          <title>${escapeHtml(d.name)} — Click to add a project</title>
         </g>
       `;
     }).join('');

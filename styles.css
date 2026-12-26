@@ -316,12 +316,28 @@ a {
 }
 
 .nav-links a {
-  padding: 0.5rem 0.85rem;
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.46rem 0.72rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink-700);
   border-radius: 999px;
-  transition: color var(--transition), background var(--transition);
+  transition: color var(--transition), background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a svg {
+  flex-shrink: 0;
+  opacity: 0.82;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-links a:hover svg,
+.nav-links a.active svg {
+  opacity: 1;
+  transform: scale(1.12);
 }
 
 .nav-links a:hover,

@@ -25,14 +25,13 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#promo-video">Promo Video</a></li>
-          <li><a href="#ecosystem">3D Hub</a></li>
-          <li><a href="#journey">Growth Journey</a></li>
+          <li><a href="#profile">Profile</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#promo-video">Promo</a></li>
           <li><a href="#media">Media &amp; PDFs</a></li>
           <li><a href="#dashboards">Dashboards</a></li>
-          <li><a href="#canvas-section">Model Canvas</a></li>
-          <li><a href="#contact">Consult Us</a></li>
+          <li><a href="#sl-partners">SL Links</a></li>
+          <li><a href="#contact">Consult</a></li>
         </ul>
       </nav>
 
@@ -52,34 +51,43 @@
   </header>
 
   <main>
-    <!-- ======================== Hero Section (with Three.js 3D Constellation) ======================== -->
-    <section class="hero" id="home">
+    <!-- ======================== Hero Section — Upgraded First Window (Three.js 3D) ======================== -->
+    <section class="hero hero--grand" id="home">
       <canvas id="heroThreeCanvas" class="hero-three-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow eyebrow--light">BIZ WIN IDEAS · Official Business Support Hub</span>
+          <div class="hero-crest-bar">
+            <img src="assets/bizwin-logo.jpg" alt="BIZ WIN IDEAS Shield" />
+            <span>Certified ILO-SIYB Trainer · Hon. Gen. Secretary, SIYB SL (2026/27)</span>
+          </div>
           <h1 class="hero-title">
-            Turn <span>Business Ideas</span> Into Thriving Enterprises
+            Empowering Sri Lankan Ideas Into <span>Winning</span> Enterprises
           </h1>
           <p class="hero-lead">
-            A complete consultation platform guiding entrepreneurs from spark to scale — combining market linkages, business intelligence, training, mentoring, follow-up counselling, M&amp;E dashboards, and uploadable media &amp; PDF toolkits.
+            End-to-end MSME consultancy, value chain development, ILO-SIYB entrepreneurship training, market linkages, business counselling, M&amp;E dashboards, and shareable media toolkits — led by <strong>Prashantha Sampath</strong>.
           </p>
+          <div class="hero-pills-row">
+            <span class="hero-mini-pill">✓ GYB · SYB · IYB · Farmer SIYB</span>
+            <span class="hero-mini-pill">✓ Market Linkages &amp; eKade.lk</span>
+            <span class="hero-mini-pill">✓ Upload Photos, Videos &amp; PDFs</span>
+          </div>
           <div class="hero-ctas">
-            <a href="#ecosystem" class="btn btn--amber">Explore 3D Ecosystem</a>
-            <a href="#media" class="btn btn--outline-light">Open Media &amp; PDF Hub</a>
+            <a href="#contact" class="btn btn--amber">Book Free Discovery Call</a>
+            <a href="#promo-video" class="btn btn--outline-light">▶ Watch MSME Promo Film</a>
+            <a href="#profile" class="btn btn--ghost" style="color:rgba(255,255,255,0.88);">Meet Consultant →</a>
           </div>
           <div class="hero-stats">
             <div>
-              <span class="hero-stat-num" id="heroStatBusinesses">18</span>
-              <span class="hero-stat-lbl">Businesses Tracked</span>
+              <span class="hero-stat-num">13+</span>
+              <span class="hero-stat-lbl">Years MSME Experience</span>
             </div>
             <div>
-              <span class="hero-stat-num">7</span>
-              <span class="hero-stat-lbl">Core Support Services</span>
+              <span class="hero-stat-num" id="heroStatBusinesses">18</span>
+              <span class="hero-stat-lbl">Dashboard Enterprises</span>
             </div>
             <div>
               <span class="hero-stat-num" id="heroStatResources">9</span>
-              <span class="hero-stat-lbl">Photos, Videos &amp; PDFs</span>
+              <span class="hero-stat-lbl">Media &amp; PDF Resources</span>
             </div>
             <div>
               <span class="hero-stat-num" id="heroStatGrowth">+34%</span>
@@ -94,7 +102,7 @@
           </div>
           <div class="hero-float-badge">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Upload Photos · Videos · PDFs · Dashboards
+            500+ Schools &amp; Enterprises Reached
           </div>
           <div class="hero-float-card">
             <div class="hero-float-icon">
@@ -104,6 +112,89 @@
               <strong id="heroFloatLinkage">$87,000</strong>
               <span>Active Market Linkage Value</span>
             </div>
+          </div>
+          <a href="#profile" class="hero-founder-chip">
+            <span class="hero-founder-avatar" id="heroFounderAvatar">PS</span>
+            <div>
+              <strong>Prashantha Sampath</strong>
+              <span>Lead MSME Consultant ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-trust-strip">
+        <span class="hero-trust-label">Consultancy &amp; Sector Experience With</span>
+        <div class="hero-trust-logos">
+          <span>SIYB Association SL</span>
+          <span>Save the Children</span>
+          <span>World Vision Lanka</span>
+          <span>Chrysalis &amp; DevPro</span>
+          <span>ACTED (EU Project)</span>
+          <span>LEADS</span>
+          <span>Berendina</span>
+        </div>
+      </div>
+
+      <a href="#profile" class="scroll-cue" aria-label="Scroll down to consultant profile">
+        <span>Scroll to Explore</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+    </section>
+
+    <!-- ======================== Founder & Lead Consultant Profile (from CV) ======================== -->
+    <section class="section section--alt" id="profile">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Founder &amp; Lead Consultant Profile</span>
+            <h2 class="section-title">Prashantha Sampath</h2>
+            <p class="section-subtitle">
+              Over 13 years of progressive field experience in MSME development, ILO-SIYB entrepreneurship training, agricultural value chain upgrading, and INGO livelihood programming across Sri Lanka.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <a href="https://wa.me/94779139766" target="_blank" rel="noopener" class="btn btn--amber btn--sm">WhatsApp Direct</a>
+            <a href="#contact" class="btn btn--primary btn--sm">Hire as Consultant</a>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <aside class="profile-card">
+            <div class="profile-avatar-ring">
+              <div class="profile-avatar-inner" id="profileAvatarInner">PS</div>
+              <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+              <button class="profile-photo-btn" id="btnUploadProfilePhoto" type="button" title="Upload your profile photo">📷</button>
+            </div>
+            <h3>Prashantha Sampath</h3>
+            <p class="profile-role">Freelance MSME &amp; Value Chain Consultant<br />Certified ILO-SIYB Master Trainer Candidate</p>
+
+            <div class="profile-stats-mini">
+              <div class="profile-stat-box"><strong>13+ yrs</strong><span>MSME Experience</span></div>
+              <div class="profile-stat-box"><strong>500+</strong><span>Enterprises / Schools</span></div>
+              <div class="profile-stat-box"><strong>90%</strong><span>Women-Led Targets</span></div>
+              <div class="profile-stat-box"><strong>2026/27</strong><span>SIYB SL Secretary</span></div>
+            </div>
+
+            <div class="profile-meta-list">
+              <div><span>📍</span><span>Kurunduwaththa, Deewela - Pallegama, Kegalle, Sri Lanka</span></div>
+              <div><span>📞</span><span><a href="tel:+94779139766">+94 77 913 9766</a></span></div>
+              <div><span>✉️</span><span><a href="mailto:rapskandy@yahoo.com">rapskandy@yahoo.com</a></span></div>
+              <div><span>✉️</span><span><a href="mailto:prashantha.sampath2020@gmail.com">prashantha.sampath2020@gmail.com</a></span></div>
+              <div><span>🗣️</span><span>Languages: English &amp; Sinhala</span></div>
+            </div>
+
+            <button class="btn btn--outline-light btn--sm" id="btnChangeProfilePhoto" type="button" style="width:100%;">Upload Headshot Photo</button>
+          </aside>
+
+          <div class="profile-content-panel">
+            <div class="profile-tabs" role="tablist" aria-label="Consultant profile tabs">
+              <button class="profile-tab-btn active" data-profile-tab="overview" type="button">Overview &amp; Competencies</button>
+              <button class="profile-tab-btn" data-profile-tab="assignments" type="button">Key Assignments</button>
+              <button class="profile-tab-btn" data-profile-tab="qualifications" type="button">Education &amp; Certifications</button>
+              <button class="profile-tab-btn" data-profile-tab="referees" type="button">Referees</button>
+            </div>
+            <div id="profileTabContent"></div>
           </div>
         </div>
       </div>
@@ -584,6 +675,31 @@
       </div>
     </section>
 
+    <!-- ======================== Sri Lanka Business Development Organizations Directory ======================== -->
+    <section class="section section--alt" id="sl-partners">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">National MSME Ecosystem Links</span>
+            <h2 class="section-title">Sri Lanka Business Development Organizations</h2>
+            <p class="section-subtitle">
+              Quick official links to national entrepreneurship bodies, business registration, standards certification, export promotion, and digital market linkages across Sri Lanka.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="orgFilterTabs" style="margin-bottom:1.6rem;">
+          <button class="filter-tab active" data-org-cat="all" type="button">All (12)</button>
+          <button class="filter-tab" data-org-cat="training" type="button">Enterprise &amp; Training</button>
+          <button class="filter-tab" data-org-cat="registration" type="button">Registration &amp; Standards</button>
+          <button class="filter-tab" data-org-cat="markets" type="button">Export &amp; Markets</button>
+          <button class="filter-tab" data-org-cat="finance" type="button">Chambers &amp; Finance</button>
+        </div>
+
+        <div class="org-grid" id="orgGrid"></div>
+      </div>
+    </section>
+
     <!-- ======================== Consultation Request / Contact ======================== -->
     <section class="section" id="contact">
       <div class="container contact-grid">
@@ -724,11 +840,11 @@
         <div>
           <h5>Resources &amp; Tools</h5>
           <ul>
-            <li><a href="#media">Photo Gallery</a></li>
-            <li><a href="#media">Video Library</a></li>
-            <li><a href="#media">PDF Toolkits</a></li>
+            <li><a href="#profile">Consultant Profile</a></li>
+            <li><a href="#promo-video">Promo Video &amp; Posters</a></li>
+            <li><a href="#media">Media &amp; PDF Library</a></li>
             <li><a href="#dashboards">Live M&amp;E Dashboards</a></li>
-            <li><a href="#contact">Request Consultation</a></li>
+            <li><a href="#sl-partners">Sri Lanka BDO Links</a></li>
           </ul>
         </div>
       </div>

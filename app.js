@@ -29,7 +29,9 @@
     selectedUploadFile: null,
     activeObjectUrls: [],
     cardObjectUrls: [],
-    selectedServiceForModal: null
+    selectedServiceForModal: null,
+    activeProfileTab: 'overview',
+    orgCatFilter: 'all'
   };
 
   const STAGE_LABELS = {
@@ -209,6 +211,298 @@
     $('heroStatGrowth').textContent = (avgGrowth >= 0 ? '+' : '') + avgGrowth + '%';
     $('heroFloatLinkage').textContent = '$' + totalLinkage.toLocaleString();
     $('inquiryCountBadge').textContent = STATE.inquiries.length;
+  }
+
+  /* ============================================================================
+     Founder & Lead Consultant Profile (from Prashantha Sampath CV)
+     ============================================================================ */
+  function renderProfileTab(tab) {
+    STATE.activeProfileTab = tab;
+    document.querySelectorAll('.profile-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.profileTab === tab));
+    const wrap = $('profileTabContent');
+    if (!wrap) return;
+
+    if (tab === 'overview') {
+      wrap.innerHTML = `
+        <p style="margin:0 0 0.9rem; color:var(--ink-700); font-size:0.96rem; line-height:1.68;">
+          Results-driven <strong>MSME Development Consultant, Enterprise Trainer, and Livelihood Specialist</strong> with over <strong>13 years</strong> of experience designing and delivering business development services (BDS), value chain upgrading, financial literacy, and entrepreneurship programs across the INGO and microfinance sectors in Sri Lanka.
+        </p>
+        <p style="margin:0 0 1.1rem; color:var(--ink-700); font-size:0.94rem; line-height:1.65;">
+          As a <strong>Certified ILO Start and Improve Your Business (SIYB) Trainer</strong>, <strong>SIYB Master Trainer Candidate</strong>, and <strong>Hon. General Secretary of the SIYB Association of Sri Lanka (2026/27)</strong>, Prashantha translates complex business concepts into practical tools for rural producers, women-led enterprises, and youth entrepreneurs.
+        </p>
+        <div class="comp-grid">
+          <div class="comp-card">
+            <h5>Full-Suite ILO-SIYB Training</h5>
+            <p>Certified delivery of GYB, SYB, IYB, Farmer-focused SIYB (FGYB/FSYB/FIYB), Women in Business (WTB), and Green Business modules.</p>
+          </div>
+          <div class="comp-card" style="border-left-color:var(--amber-500);">
+            <h5>Bankable Business Plans &amp; Feasibility</h5>
+            <p>Feasibility studies, financial forecasting, cost-volume-profit pricing, formal registration, and post-training mentorship.</p>
+          </div>
+          <div class="comp-card" style="border-left-color:var(--amber-500);">
+            <h5>Agri Value Chains &amp; Quality Standards</h5>
+            <p>Kithul &amp; agri-value chain upgrading, post-harvest handling, SLS 772/521, GMP, Brix/120°C controls, traceability &amp; trilingual branding.</p>
+          </div>
+          <div class="comp-card">
+            <h5>Market Linkages &amp; Digital Commerce</h5>
+            <p>B2B buyer-producer matchmaking, wholesale onboarding, and digital marketplace integration including <strong>eKade.lk</strong>.</p>
+          </div>
+          <div class="comp-card">
+            <h5>Financial Literacy &amp; Microfinance</h5>
+            <p>Cash-flow management, VSLA facilitation, loan utilization reviews, Business Victory programs &amp; MSME financial inclusion.</p>
+          </div>
+          <div class="comp-card" style="border-left-color:var(--amber-500);">
+            <h5>Gender-Responsive &amp; Safe Delivery</h5>
+            <p>Proven results across 50/50 gender equity &amp; 90% women-led enterprise targets, plus Child Safeguarding compliance.</p>
+          </div>
+        </div>
+      `;
+    } else if (tab === 'assignments') {
+      const items = [
+        { org: 'Chrysalis & DevPro (IGNITE Project – 2026)', role: 'Kithul Value Chain & Business Plan Formulation', loc: 'Miyenakandura, Monaragala', desc: 'Delivered participatory technical & business training, SLS 772/521 standards, Brix/120°C process controls, traceability records, trilingual branding, and producer group business plans.' },
+        { org: 'Save the Children International (Oct 2024 – Dec 2026)', role: 'Senior Coordinator – Community Mobilization (PALAM/A)', loc: 'Colombo, Nuwara Eliya & Ratnapura', desc: 'Lead multi-district capacity building & compliance across 500+ schools and community meal enterprises (90% women-led School Meal Providers), food safety SOPs, financial accountability, and MEAL coordination.' },
+        { org: 'Save the Children International (Nov 2020 – Sep 2024)', role: 'Senior Community Mobilizer (District Team Leader)', loc: 'Ratnapura District', desc: 'Directed USDA-funded programming overseeing Joint Distribution Points (JDPs), last-mile supply chains, budget compliance, and Training-of-Trainers (ToT) with MOH/PHI authorities.' },
+        { org: 'World Vision Lanka', role: 'SIYB Training Package & Business Plan Creation', loc: 'Puttalam & Nuwara Eliya', desc: 'Facilitated full ILO-SIYB modules for rural entrepreneurs; mentored beneficiaries to prepare viable, bankable start-up and business expansion plans.' },
+        { org: 'ACTED (EU Project – Uva & Central Province)', role: 'Business Counseling & Business Planning Consultancy', loc: 'Nuwara Eliya District', desc: 'Delivered individualized business diagnostics, CEFE/MSME business counseling, financial feasibility coaching, and structured business plan development.' },
+        { org: 'LEADS Organization', role: 'SIYB Entrepreneurship Packages & Business Planning', loc: 'Sri Lanka (Project Locations)', desc: 'Delivered customized SIYB training packages guiding community entrepreneurs through ideation, costing, and actionable business plans.' },
+        { org: 'Berendina Micro Investment Co. Ltd. (2014 – 2020)', role: 'Senior Enterprises Development Executive (6 Years)', loc: 'Kegalle & Nuwara Eliya', desc: 'Led rural MSME development including Kotmale Kithul producers: SIYB, Financial Literacy, Business Victory, formal registration, and B2B/eKade.lk market linkages.' },
+        { org: 'Sri Lanka National Youth Council & Green Farm (2013 – 2020)', role: 'Visiting Lecturer (Agriculture) & Field Ops Manager', loc: '5 Districts incl. Monaragala', desc: 'Vocational training in farm management, post-harvest handling, record keeping & agri-entrepreneurship; managed regional farmer demonstrations.' }
+      ];
+      wrap.innerHTML = `<div class="timeline-list">${items.map(it => `
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <div>
+              <h5>${escapeHtml(it.org)}</h5>
+              <span class="role-sub">${escapeHtml(it.role)}</span>
+            </div>
+            <span class="chip">${escapeHtml(it.loc)}</span>
+          </div>
+          <p>${escapeHtml(it.desc)}</p>
+        </div>
+      `).join('')}</div>`;
+    } else if (tab === 'qualifications') {
+      wrap.innerHTML = `
+        <div class="qual-grid">
+          <div class="qual-col">
+            <h5>🎓 Academic Qualifications</h5>
+            <ul class="qual-list">
+              <li><strong>Master of Development Practice (Reading)</strong>PGIHS, University of Peradeniya (2025–Present)</li>
+              <li><strong>B.Sc. (General) Environmental &amp; Development Studies</strong>University of Sri Jayewardenepura (2022–2025)</li>
+              <li><strong>MMBA Executive Development Program</strong>Colombo School of Business Management (2020)</li>
+              <li><strong>Diploma in Microfinance</strong>Institute of Bankers of Sri Lanka (2017)</li>
+              <li><strong>Diploma in Agriculture</strong>School of Agriculture, Dept. of Agriculture, Kundasale (2011–2013)</li>
+              <li><strong>Diploma in Archaeology</strong>University of Kelaniya (2009)</li>
+            </ul>
+          </div>
+          <div class="qual-col">
+            <h5>🏅 MSME &amp; Technical Certifications</h5>
+            <ul class="qual-list">
+              <li><strong>International License of SIYB Trainer</strong>International Labour Organization (ILO)</li>
+              <li><strong>Hon. General Secretary (2026/27) &amp; Master Trainer Candidate</strong>SIYB Association of Sri Lanka</li>
+              <li><strong>Business Counseling Training Program</strong>ACTED CEFE, Uva &amp; Central Province EU Project</li>
+              <li><strong>ToT on Business Continuity Management (BCM)</strong>DMC, World Food Programme &amp; Ceylon Chamber of Commerce</li>
+              <li><strong>ToT on Village Savings &amp; Lending Associations (VSLA)</strong>Save the Children International</li>
+              <li><strong>NLP Practitioner Certification</strong>National Federation of NLP, Florida, USA (2020)</li>
+              <li><strong>Certificate in Community Productivity</strong>National Productivity Secretariat</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    } else {
+      const refs = [
+        { name: 'Mr. Timothy A. Edward', role: 'Private Sector Engagement Initiatives Lead', org: 'World Vision Lanka, Colombo', phone: '+94 77 920 0022' },
+        { name: 'Mr. Darshana Sampath', role: 'Head of Operations', org: 'Save the Children International, Colombo 06', phone: '+94 77 362 3086' },
+        { name: 'Mr. R. Rajesh', role: 'Head of Operations (Former Senior Enterprise Dev. Manager)', org: 'Berendina Micro Investment Company Ltd., Nawala', phone: '+94 71 324 7059' },
+        { name: 'Mr. Gemunu Wijesena', role: 'Senior Master Trainer', org: 'SIYB Association of Sri Lanka, Colombo 06', phone: '+94 77 738 5205' }
+      ];
+      wrap.innerHTML = `
+        <p style="margin:0 0 1rem; font-size:0.86rem; color:var(--ink-500);">Available for verification on consultancy, INGO, and enterprise development assignments.</p>
+        <div class="referee-grid">${refs.map(r => `
+          <div class="referee-card">
+            <h5>${escapeHtml(r.name)}</h5>
+            <p><strong>${escapeHtml(r.role)}</strong><br />${escapeHtml(r.org)}</p>
+            <a href="tel:${r.phone.replace(/\s+/g, '')}">📞 ${escapeHtml(r.phone)}</a>
+          </div>
+        `).join('')}</div>
+      `;
+    }
+  }
+
+  function applySavedProfilePhoto() {
+    const dataUrl = localStorage.getItem('bizwin_profile_photo_v1');
+    const mainAv = $('profileAvatarInner');
+    const heroAv = $('heroFounderAvatar');
+    if (dataUrl) {
+      if (mainAv) mainAv.innerHTML = `<img src="${dataUrl}" alt="Prashantha Sampath" />`;
+      if (heroAv) heroAv.innerHTML = `<img src="${dataUrl}" alt="Prashantha Sampath" />`;
+    }
+  }
+
+  function initProfileSection() {
+    renderProfileTab('overview');
+    applySavedProfilePhoto();
+
+    document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderProfileTab(btn.dataset.profileTab));
+    });
+
+    const triggerUpload = () => $('profilePhotoInput')?.click();
+    $('btnUploadProfilePhoto')?.addEventListener('click', triggerUpload);
+    $('btnChangeProfilePhoto')?.addEventListener('click', triggerUpload);
+
+    $('profilePhotoInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (f.size > 3 * 1024 * 1024) {
+        toast('Please choose a headshot image smaller than 3 MB.', true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem('bizwin_profile_photo_v1', reader.result);
+          applySavedProfilePhoto();
+          toast('Profile photo updated!');
+        } catch (_) {
+          toast('Could not save photo — try a smaller image.', true);
+        }
+      };
+      reader.readAsDataURL(f);
+    });
+  }
+
+  /* ============================================================================
+     Sri Lanka Business Development Organizations Directory (Verified Official URLs)
+     ============================================================================ */
+  const SL_ORGS = [
+    {
+      code: 'SIYB SL',
+      name: 'SIYB Association of Sri Lanka',
+      cat: 'training',
+      catLabel: 'Enterprise & Training',
+      url: 'https://siybsrilanka.org',
+      desc: 'National umbrella body & ILO copyright holder promoting GYB, SYB, IYB, EYB, FSIYB & WTB entrepreneurship training across Sri Lanka.',
+      highlight: true
+    },
+    {
+      code: 'IDB',
+      name: 'Industrial Development Board (IDB)',
+      cat: 'training',
+      catLabel: 'Enterprise & Training',
+      url: 'https://idb.gov.lk',
+      desc: 'Premier state agency providing technical, industrial, technology transfer, and commercial support to Sri Lankan SMEs and manufacturers.'
+    },
+    {
+      code: 'NEDA',
+      name: 'National Enterprise Development Authority',
+      cat: 'training',
+      catLabel: 'Enterprise & Training',
+      url: 'https://neda.gov.lk',
+      desc: 'Promotes MSME policy, regional entrepreneurship clinics, market access, and enterprise development programs nationwide.'
+    },
+    {
+      code: 'SED',
+      name: 'Small Enterprises Development Division (SED)',
+      cat: 'training',
+      catLabel: 'Enterprise & Training',
+      url: 'https://www.industry.gov.lk',
+      desc: 'Island-wide government small-business extension network operating via District & Divisional Secretariats under the Ministry of Industry.'
+    },
+    {
+      code: 'EDB',
+      name: 'Sri Lanka Export Development Board (EDB)',
+      cat: 'markets',
+      catLabel: 'Export & Markets',
+      url: 'https://www.srilankabusiness.com',
+      desc: 'Official export promotion organization supporting product standards, buyer matchmaking, trade fairs, and export readiness.'
+    },
+    {
+      code: 'eROC',
+      name: 'Registrar of Companies (eROC Portal)',
+      cat: 'registration',
+      catLabel: 'Registration & Standards',
+      url: 'https://eroc.drc.gov.lk/',
+      desc: 'Online company incorporation, name reservation, annual returns, and official business entity registration services in Sri Lanka.'
+    },
+    {
+      code: 'SLSI',
+      name: 'Sri Lanka Standards Institution (SLSI)',
+      cat: 'registration',
+      catLabel: 'Registration & Standards',
+      url: 'https://www.slsi.lk/',
+      desc: 'National standards body offering SLS product certification, GMP, ISO quality systems, and food safety compliance (incl. Kithul SLS 772/521).'
+    },
+    {
+      code: 'NPS',
+      name: 'National Productivity Secretariat (NPS)',
+      cat: 'registration',
+      catLabel: 'Registration & Standards',
+      url: 'http://productivity.lk/',
+      desc: 'Drives 5S, Kaizen, community productivity certifications, and operational efficiency across Sri Lankan businesses and institutions.'
+    },
+    {
+      code: 'CCC',
+      name: 'The Ceylon Chamber of Commerce',
+      cat: 'finance',
+      catLabel: 'Chambers & Finance',
+      url: 'https://www.chamber.lk/',
+      desc: 'Sri Lanka’s premier private-sector business chamber facilitating B2B networking, trade advocacy, policy dialogue, and SME resilience.'
+    },
+    {
+      code: 'CBSL',
+      name: 'Central Bank of Sri Lanka (CBSL)',
+      cat: 'finance',
+      catLabel: 'Chambers & Finance',
+      url: 'https://www.cbsl.gov.lk/',
+      desc: 'Financial inclusion guides, concessionary MSME credit schemes, regional development loans, and national economic indicators.'
+    },
+    {
+      code: 'ILO',
+      name: 'ILO — Start & Improve Your Business',
+      cat: 'training',
+      catLabel: 'Enterprise & Training',
+      url: 'https://www.ilo.org',
+      desc: 'Global International Labour Organization framework behind the SIYB entrepreneurship training methodology deployed in 100+ countries.'
+    },
+    {
+      code: 'eKade',
+      name: 'eKade.lk (Powered by Berendina)',
+      cat: 'markets',
+      catLabel: 'Export & Markets',
+      url: 'https://ekade.lk',
+      desc: 'Local digital marketplace connecting Sri Lankan rural producers, eco-friendly crafts, and MSMEs directly to online consumers.'
+    }
+  ];
+
+  function renderOrgDirectory(cat = 'all') {
+    STATE.orgCatFilter = cat;
+    const grid = $('orgGrid');
+    if (!grid) return;
+    const list = cat === 'all' ? SL_ORGS : SL_ORGS.filter(o => o.cat === cat);
+    grid.innerHTML = list.map(o => `
+      <article class="org-card ${o.highlight ? 'org-card--highlight' : ''}">
+        <div class="org-top">
+          <span class="org-badge">${escapeHtml(o.code)}</span>
+          <span class="chip ${o.highlight ? 'chip--dark' : ''}">${escapeHtml(o.catLabel)}</span>
+        </div>
+        <h4>${escapeHtml(o.name)}</h4>
+        <p>${escapeHtml(o.desc)}</p>
+        <a class="org-link-btn" href="${escapeHtml(o.url)}" target="_blank" rel="noopener">
+          <span>Visit Official Website</span>
+          <span>↗</span>
+        </a>
+      </article>
+    `).join('');
+  }
+
+  function initOrgDirectory() {
+    renderOrgDirectory('all');
+    document.querySelectorAll('[data-org-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-org-cat]').forEach(b => b.classList.toggle('active', b === btn));
+        renderOrgDirectory(btn.dataset.orgCat);
+      });
+    });
   }
 
   /* ============================================================================
@@ -1440,6 +1734,8 @@
     renderMediaGrid();
     renderDashboards();
     initBmc();
+    initProfileSection();
+    initOrgDirectory();
     updateHeroStats();
 
     // Launch Three.js creative 3D scenes & card perspective tilt

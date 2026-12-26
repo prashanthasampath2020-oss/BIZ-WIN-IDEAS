@@ -2901,6 +2901,300 @@ a {
   }
 }
 
+/* ============================================================================
+   3D Sculpted Tactile Icon System (Glass · Bevel · Specular Sheen · Elevation)
+   ============================================================================ */
+
+/* Core 3D Squircle Surface */
+.service-icon,
+.hero-float-icon,
+.contact-icon,
+.dropzone-icon,
+.org-badge,
+.profile-meta-ico {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+
+/* Glossy curved specular highlight on top half of every 3D icon */
+.service-icon::before,
+.hero-float-icon::before,
+.contact-icon::before,
+.dropzone-icon::before,
+.org-badge::before,
+.profile-meta-ico::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 46% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Subtle bottom inner rim for realistic 3D thickness */
+.service-icon::after,
+.hero-float-icon::after,
+.contact-icon::after,
+.dropzone-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.22), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.service-icon svg,
+.hero-float-icon svg,
+.contact-icon svg,
+.dropzone-icon svg,
+.profile-meta-ico svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.24));
+}
+
+/* 7 Service Cards — Individual Rich 3D Jewel Gradients */
+.service-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #1ea382 0%, #0f4c3f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 22px -6px rgba(15, 61, 52, 0.42),
+    0 5px 0 rgba(9, 38, 32, 0.82),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.service-card:hover .service-icon {
+  transform: perspective(500px) translateY(-5px) rotateX(8deg) rotateY(-6deg) scale(1.06);
+  box-shadow:
+    0 18px 28px -6px rgba(15, 61, 52, 0.48),
+    0 7px 0 rgba(9, 38, 32, 0.78);
+}
+
+/* Distinct 3D color jewel per service card */
+.service-icon--amber {
+  background: linear-gradient(145deg, #f4be66 0%, #c97214 100%);
+  box-shadow: 0 12px 22px -6px rgba(201, 114, 20, 0.46), 0 5px 0 #8a4b09;
+}
+.service-card:hover .service-icon--amber {
+  box-shadow: 0 18px 28px -6px rgba(201, 114, 20, 0.52), 0 7px 0 #8a4b09;
+}
+
+.service-icon--teal {
+  background: linear-gradient(145deg, #35c3b6 0%, #0e6f68 100%);
+  box-shadow: 0 12px 22px -6px rgba(14, 111, 104, 0.44), 0 5px 0 #084a45;
+}
+.service-card:hover .service-icon--teal {
+  box-shadow: 0 18px 28px -6px rgba(14, 111, 104, 0.50), 0 7px 0 #084a45;
+}
+
+.service-icon--indigo {
+  background: linear-gradient(145deg, #4f86b8 0%, #1d4266 100%);
+  box-shadow: 0 12px 22px -6px rgba(29, 66, 102, 0.44), 0 5px 0 #122a42;
+}
+.service-card:hover .service-icon--indigo {
+  box-shadow: 0 18px 28px -6px rgba(29, 66, 102, 0.50), 0 7px 0 #122a42;
+}
+
+.service-icon--terracotta {
+  background: linear-gradient(145deg, #e88d5c 0%, #a9471f 100%);
+  box-shadow: 0 12px 22px -6px rgba(169, 71, 31, 0.42), 0 5px 0 #702d12;
+}
+.service-card:hover .service-icon--terracotta {
+  box-shadow: 0 18px 28px -6px rgba(169, 71, 31, 0.50), 0 7px 0 #702d12;
+}
+
+.service-icon--jade {
+  background: linear-gradient(145deg, #3bb87f 0%, #156241 100%);
+  box-shadow: 0 12px 22px -6px rgba(21, 98, 65, 0.44), 0 5px 0 #0c3d28;
+}
+.service-card:hover .service-icon--jade {
+  box-shadow: 0 18px 28px -6px rgba(21, 98, 65, 0.50), 0 7px 0 #0c3d28;
+}
+
+.service-icon--gold {
+  background: linear-gradient(145deg, #ffd166 0%, #b57b0e 100%);
+  color: #1c1912;
+  box-shadow: 0 12px 22px -6px rgba(181, 123, 14, 0.48), 0 5px 0 #784f05;
+}
+.service-card:hover .service-icon--gold {
+  box-shadow: 0 18px 28px -6px rgba(181, 123, 14, 0.54), 0 7px 0 #784f05;
+}
+
+.service-icon--plum {
+  background: linear-gradient(145deg, #2d7d6e 0%, #0d362e 100%);
+  box-shadow: 0 12px 22px -6px rgba(13, 54, 46, 0.46), 0 5px 0 #07201b;
+}
+
+.service-card--featured .service-icon {
+  background: linear-gradient(145deg, #ffd073 0%, #c97316 100%);
+  color: #1b1710;
+  box-shadow: 0 14px 26px -6px rgba(231, 164, 78, 0.55), 0 5px 0 #7a4208;
+}
+.service-card--featured .service-icon svg {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
+}
+
+/* Hero Floating Metric Card Icon — 3D Emerald Jewel */
+.hero-float-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #25b08d 0%, #0f4c3f 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 20px -5px rgba(15, 61, 52, 0.45), 0 4px 0 #092e26;
+}
+
+/* Contact Info Icons — 3D Tactile Tiles */
+.contact-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1fa382 0%, #0e4a3d 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 20px -6px rgba(15, 61, 52, 0.38), 0 4px 0 #082d25;
+}
+.contact-info-item:nth-child(2) .contact-icon {
+  background: linear-gradient(145deg, #f3bc62 0%, #c67213 100%);
+  box-shadow: 0 10px 20px -6px rgba(198, 114, 19, 0.42), 0 4px 0 #824707;
+}
+.contact-info-item:nth-child(3) .contact-icon {
+  background: linear-gradient(145deg, #2ec970 0%, #15803d 100%);
+  box-shadow: 0 10px 20px -6px rgba(21, 128, 61, 0.42), 0 4px 0 #0b5226;
+}
+.contact-info-item:nth-child(4) .contact-icon {
+  background: linear-gradient(145deg, #4b8ec2 0%, #1e4b73 100%);
+  box-shadow: 0 10px 20px -6px rgba(30, 75, 115, 0.42), 0 4px 0 #122d47;
+}
+.contact-info-item:hover .contact-icon {
+  transform: translateY(-3px) rotate(-3deg) scale(1.05);
+}
+
+/* Dropzone Upload Icon — 3D Floating Gold Box */
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffd06d 0%, #cc7414 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 22px -6px rgba(204, 116, 20, 0.48), 0 4px 0 #8a4a06;
+  animation: iconFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Journey Step Dots & Checklist Checks — 3D Glossy Spheres */
+.journey-tab .step-dot {
+  background: linear-gradient(145deg, #ffffff 0%, #e4dfd4 100%);
+  box-shadow: 0 3px 6px rgba(9, 38, 32, 0.14), inset 0 1px 1px #fff, 0 2px 0 rgba(15, 61, 52, 0.12);
+}
+
+.journey-tab.active .step-dot {
+  background: linear-gradient(145deg, #ffd16a 0%, #c97314 100%);
+  color: #18140d;
+  box-shadow: 0 4px 10px rgba(217, 138, 43, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.65), 0 2px 0 #7f4506;
+}
+
+.journey-checklist li .chk {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(145deg, #27b18e 0%, #0e5948 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 8px rgba(14, 89, 72, 0.30), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 2px 0 #073329;
+}
+
+/* Pillar Numbers — 3D Embossed Gradient Numerals */
+.pillar-num {
+  display: inline-block;
+  font-size: 2.55rem;
+  font-weight: 800;
+  background: linear-gradient(180deg, #f3bd60 0%, #c46e11 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(138, 75, 9, 0.22));
+}
+
+/* Org Directory Badges — 3D Sculpted Shield-Pills */
+.org-badge {
+  min-width: 64px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #1d6b5a 0%, #0b2d26 100%);
+  color: #f4cb7e;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 16px -5px rgba(9, 38, 32, 0.42), 0 4px 0 #051713;
+}
+.org-card:hover .org-badge {
+  transform: translateY(-3px) scale(1.05);
+}
+.org-card--highlight .org-badge {
+  background: linear-gradient(145deg, #ffd16a 0%, #c67213 100%);
+  color: #18140d;
+  box-shadow: 0 10px 20px -5px rgba(217, 138, 43, 0.55), 0 4px 0 #7a4305;
+}
+
+/* Profile Card Mini 3D Icon Tiles (replaces flat emojis) */
+.profile-meta-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #27a887 0%, #0f4c3f 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28), 0 2px 0 rgba(5, 23, 19, 0.9);
+}
+.profile-meta-ico--amber {
+  background: linear-gradient(145deg, #ffd06d 0%, #c46e11 100%);
+  color: #19140c;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28), 0 2px 0 #7a4105;
+}
+.profile-meta-ico--blue {
+  background: linear-gradient(145deg, #5ba4e0 0%, #1d4e78 100%);
+}
+.profile-meta-ico--green {
+  background: linear-gradient(145deg, #34d378 0%, #15803d 100%);
+}
+
+/* Profile Camera Button — 3D Glossy Pill */
+.profile-photo-btn {
+  background: linear-gradient(145deg, #ffd06d 0%, #c46e11 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38), 0 2px 0 #7c4206, inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+}
+
+/* Navbar Brand Logo — 3D Bevel Frame */
+.brand-logo-img {
+  border-radius: 13px;
+  border: 2px solid #e7a44e;
+  box-shadow: 0 6px 14px rgba(15, 61, 52, 0.28), 0 3px 0 #9f6319;
+  transition: transform 240ms ease;
+}
+.brand:hover .brand-logo-img {
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+/* Floating WhatsApp FAB — 3D Glossy Emerald Pill */
+.whatsapp-fab {
+  background: linear-gradient(145deg, #2ee075 0%, #158f47 100%);
+  box-shadow: 0 14px 28px rgba(21, 143, 71, 0.42), 0 4px 0 #0d5e2e, inset 0 2px 2px rgba(255, 255, 255, 0.42);
+}
+.whatsapp-fab:hover {
+  background: linear-gradient(145deg, #3bf083 0%, #179f4e 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(21, 143, 71, 0.52), 0 5px 0 #0d5e2e;
+}
+
 /* Print Canvas support */
 @media print {
   .navbar, .hero, #services, #media, #dashboards, #contact, .footer, .modal-backdrop {
